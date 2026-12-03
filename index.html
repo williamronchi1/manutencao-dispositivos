@@ -312,7 +312,7 @@ td.c.ok{background:var(--okb);color:var(--ok)}td.c.atencao{background:var(--wab)
 .pa input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
 dialog#cfd,dialog#md,dialog#rvd{width:min(94vw,480px)}
 #df{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-#df>h3,#df>#itens,#df>.row{grid-column:1/-1}
+#df>h3,#df>#itens,#df>.row,#df>.obsf{grid-column:1/-1}
 #df>.row{margin-top:12px}
 #lf{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 #lf>h3,#lf>.row{grid-column:1/-1}
@@ -330,6 +330,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .del{margin-right:auto;color:var(--er);border-color:var(--er)}
 .dmeta{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.d.ok .dobs,.d.semdata .dobs,.d.atencao .dobs,.d.atrasada .dobs,.d.manutencao .dobs{color:var(--tx)}
+.dobs{display:block;margin-top:6px;padding:5px 8px;border-radius:7px;background:var(--sf);border:1px solid var(--bd);border-left:3px solid var(--ac);color:var(--tx);font-size:11.5px;line-height:1.35;white-space:normal}
 .mhd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
 @media(max-width:520px){
  .sum{grid-template-columns:1fr 1fr;gap:6px}
@@ -431,13 +433,13 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="sum" id="sum"></div>
 <div class="bar">
 <input type="search" id="q" placeholder="Buscar máquina" aria-label="Buscar">
-<select id="sec" aria-label="Seção"><option value="">Todas as seções</option><option>UFC</option><option>UFA</option><option>UFB</option><option>UFD</option><option>UFF</option><option>UFE</option></select>
+<select id="sec" aria-label="Seção"><option value="">Todas as seções</option><option>UFA</option><option>UFB</option><option>UFC</option><option>UFD</option><option>UFE</option><option>UFF</option></select>
 </div>
 <div class="grid" id="grid"></div>
 </main>
 <section id="mapa" class="wrap" hidden>
 <div class="mhd"><h2 style="margin:0;font-size:20px">Mapa de manutenções</h2><span style="display:flex;gap:8px"><a class="btn g" id="slink" target="_blank" rel="noopener" hidden>Site interno</a><button class="btn g" id="mback">← Voltar</button></span></div>
-<div class="bar"><input type="search" id="msq" placeholder="Buscar máquina" aria-label="Buscar máquina no mapa"><select id="mss" aria-label="Seção"><option value="">Todas as seções</option><option>UFC</option><option>UFA</option><option>UFB</option><option>UFD</option><option>UFF</option><option>UFE</option></select><select id="mst" aria-label="Situação"><option value="">Todas as situações</option><option value="atrasada">Atrasada</option><option value="manutencao">Em manutenção</option><option value="atencao">Atenção</option><option value="ok">Em dia</option><option value="semdata">Aguardando programação</option></select></div>
+<div class="bar"><input type="search" id="msq" placeholder="Buscar máquina" aria-label="Buscar máquina no mapa"><select id="mss" aria-label="Seção"><option value="">Todas as seções</option><option>UFA</option><option>UFB</option><option>UFC</option><option>UFD</option><option>UFE</option><option>UFF</option></select><select id="mst" aria-label="Situação"><option value="">Todas as situações</option><option value="atrasada">Atrasada</option><option value="manutencao">Em manutenção</option><option value="atencao">Atenção</option><option value="ok">Em dia</option><option value="semdata">Aguardando programação</option></select></div>
 <p id="minfo" style="margin:10px 0 8px;color:var(--mu);font-size:13px"></p>
 <div class="lg"><span><i style="background:var(--ok)"></i>Em dia</span><span><i style="background:var(--wa)"></i>Atenção</span><span><i style="background:var(--er)"></i>Atrasada</span><span><i style="background:var(--mn)"></i>Em manutenção</span><span><i style="background:var(--mu)"></i>Aguardando programação</span></div>
 <div class="tw"><table id="mtab"></table></div>
@@ -447,7 +449,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="kpi" id="lbkpi"></div>
 <div class="bar">
 <input type="search" id="lbq" placeholder="Buscar máquina, ponto ou lubrificante" aria-label="Buscar">
-<select id="lbs" aria-label="Seção"><option value="">Todas as seções</option><option>UFC</option><option>UFA</option><option>UFB</option><option>UFD</option><option>UFF</option><option>UFE</option></select>
+<select id="lbs" aria-label="Seção"><option value="">Todas as seções</option><option>UFA</option><option>UFB</option><option>UFC</option><option>UFD</option><option>UFE</option><option>UFF</option></select>
 <button type="button" class="btn adm" id="lbnew" style="margin-left:auto">+ Novo ponto</button>
 </div>
 <p id="lbinfo" style="margin:10px 0 10px;color:var(--mu);font-size:13px"></p>
@@ -468,7 +470,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <h3 id="ldt" style="margin:0 0 12px">Ponto de lubrificação</h3>
 <div class="f"><label for="lmq">Máquina</label><select id="lmq"></select></div>
 <div class="f"><label for="ldv">Dispositivo</label><select id="ldv"></select></div>
-<div class="f"><label for="lsc">Seção</label><select id="lsc"><option value="">—</option><option>UFC</option><option>UFA</option><option>UFB</option><option>UFD</option><option>UFF</option><option>UFE</option></select></div>
+<div class="f"><label for="lsc">Seção</label><select id="lsc"><option value="">—</option><option>UFA</option><option>UFB</option><option>UFC</option><option>UFD</option><option>UFE</option><option>UFF</option></select></div>
 <div class="f"><label for="lpt">Ponto / Componente</label><input id="lpt" placeholder="Ex.: Guia linear do tombador"></div>
 <div class="f"><label for="llb">Lubrificante</label><input id="llb" list="llbs" placeholder="Ex.: Graxa EP2"><datalist id="llbs"></datalist></div>
 <div class="f"><label for="lqt">Quantidade / Aplicação</label><input id="lqt" placeholder="Ex.: 2 bicos · 3 pulsos"></div>
@@ -494,6 +496,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="f"><label for="dfd">F do Dispositivo</label><input id="dfd" placeholder="—"></div>
 <div class="f"><label for="dpat">Patrimônio da Máquina</label><input id="dpat" placeholder="—"></div>
 <div class="f"><label for="did">ID do Dispositivo</label><input id="did" placeholder="—"></div>
+<div class="f obsf"><label for="dobs">Observação</label><input id="dobs" placeholder="Aparece no cartão do dispositivo" maxlength="160"></div>
 <div class="f"><label for="dl">Última Manutenção</label><input type="date" id="dl"></div>
 <div class="f"><label for="dx">Próxima Manutenção</label><input type="date" id="dx"></div>
 <div id="itens"></div>
@@ -503,7 +506,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <dialog id="md"><form method="dialog" id="mf">
 <h3 style="margin:0 0 12px" id="mt">Nova máquina</h3>
 <div class="f"><label for="mn">Nome ou código da máquina</label><input id="mn" required></div>
-<div class="f"><label for="ms">Seção</label><select id="ms"><option>UFC</option><option>UFA</option><option>UFB</option><option>UFD</option><option>UFF</option><option>UFE</option></select></div>
+<div class="f"><label for="ms">Seção</label><select id="ms"><option>UFA</option><option>UFB</option><option>UFC</option><option>UFD</option><option>UFE</option><option>UFF</option></select></div>
 
 <div class="f"><label>Dispositivos da máquina</label><div id="dlist"></div></div>
 <div class="f"><label for="nt">Novo dispositivo</label><div style="display:flex;gap:8px;align-items:center"><select id="nt" style="flex:1;min-width:0"><option>Tombador</option><option>Torre</option><option>Esquadro</option></select><input type="number" id="nq" min="0" max="30" value="1" aria-label="Quantidade" style="width:84px;flex:none"><button type="button" class="btn g" id="nb" style="flex:none">Adicionar</button></div></div>
@@ -572,7 +575,7 @@ function render(){
  const cards=[["todos","Dispositivos",all.length],["atrasada","Atrasados",c("atrasada")],["manutencao","Em manutenção",c("manutencao")],["atencao","Atenção",c("atencao")]];
  sum.innerHTML=cards.map(([k,l,n])=>`<button aria-pressed="${filtro===k}" data-f="${k}"><b>${n}</b><span>${l}</span></button>`).join("");
  const ms=S.machines.filter(m=>(m.name+" "+(m.secao||"")).toLowerCase().includes(busca)&&(!secao||m.secao===secao)&&(filtro==="todos"||dsec(m).some(d=>st(d)===filtro)));
- grid.innerHTML=ms.length?ms.map(m=>`<section class="m ${pior(m)}"><button class="mh" data-t="${m.id}" aria-expanded="${abre.has(String(m.id))}"><span><h2>${esc(m.name)}</h2><small>Seção ${esc(m.secao||"—")} · ${m.devices.length} dispositivo${m.devices.length===1?"":"s"}</small>${resumo(m)}</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div${abre.has(String(m.id))?"":" hidden"}>${GRUPOS.map((g,gi)=>!gdev(m,g).length?"":`<div class="gt">${g}</div><div class="dv">${gdev(m,g).map(i=>m.devices[i]).map((d,j)=>`<button class="d ${st(d)}" data-m="${m.id}" data-i="${m.devices.indexOf(d)}"><b>${esc(d.n)}</b><span>${LB[st(d)]}</span>${bdg(d)}<span class="dmeta">Próx.: ${fmt(d.next)}${(d.pend||[]).filter(p=>!p.done).length?" · Ações: "+(d.pend||[]).filter(p=>!p.done).length:""}</span></button>`).join("")}</div>`).join("")}</div></section>`).join(""):`<div class="empty">Nenhuma máquina encontrada.</div>`;
+ grid.innerHTML=ms.length?ms.map(m=>`<section class="m ${pior(m)}"><button class="mh" data-t="${m.id}" aria-expanded="${abre.has(String(m.id))}"><span><h2>${esc(m.name)}</h2><small>Seção ${esc(m.secao||"—")} · ${m.devices.length} dispositivo${m.devices.length===1?"":"s"}</small>${resumo(m)}</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div${abre.has(String(m.id))?"":" hidden"}>${GRUPOS.map((g,gi)=>!gdev(m,g).length?"":`<div class="gt">${g}</div><div class="dv">${gdev(m,g).map(i=>m.devices[i]).map((d,j)=>`<button class="d ${st(d)}" data-m="${m.id}" data-i="${m.devices.indexOf(d)}"><b>${esc(d.n)}</b><span>${LB[st(d)]}</span>${bdg(d)}<span class="dmeta">Próx.: ${fmt(d.next)}${(d.pend||[]).filter(p=>!p.done).length?" · Ações: "+(d.pend||[]).filter(p=>!p.done).length:""}</span>${d.obs?`<span class="dobs" title="${esc(d.obs)}">${esc(d.obs)}</span>`:""}</button>`).join("")}</div>`).join("")}</div></section>`).join(""):`<div class="empty">Nenhuma máquina encontrada.</div>`;
 }
 sum.onclick=e=>{const b=e.target.closest("[data-f]");if(b){filtro=b.dataset.f;render()}};
 q.oninput=()=>{busca=q.value.toLowerCase();render()};
@@ -597,7 +600,7 @@ function travarFicha(){
 function abrirFicha(m,i){
  if(!m||!m.devices[i])return;
  editD={m:m,i:i};const v=m.devices[i];
- dt.textContent=m.name;dtp.value=gof(v,i);dpal.value=v.pallet||"";dfd.value=v.fd||"";dpat.value=v.pat||"";did.value=v.did||"";ds.value=v.status;dl.value=v.last||"";dx.value=v.next||"";
+ dt.textContent=m.name;dtp.value=gof(v,i);dpal.value=v.pallet||"";dfd.value=v.fd||"";dpat.value=v.pat||"";did.value=v.did||"";dobs.value=v.obs||"";ds.value=v.status;dl.value=v.last||"";dx.value=v.next||"";
  itens.innerHTML=ITENS.map(([k,t])=>`<details><summary>${t}</summary>${k===4?'<div id="rel"></div>':""}${k===0?'<div id="pend"></div>':k===3?'<div id="mec"></div>':k===6?'<div id="lubd"></div>':`${k===5?'<div id="anx"></div>':""}<textarea data-k="${k}">${esc((v.itens||{})[k]||"")}</textarea>`}</details>`).join("");
  pw=JSON.parse(JSON.stringify(v.pend||[]));
  const mig=k=>((v.itens||{})[k]||"").split("\n").map(x=>x.trim()).filter(Boolean).map(x=>({n:x,f:""}));
@@ -616,7 +619,7 @@ grid.onclick=e=>{
 };
 dc.onclick=()=>dd.close();mc.onclick=()=>md.close();
 df.onsubmit=()=>{const v=editD.m.devices[editD.i];
- v.g=dtp.value;v.pallet=String(dpal.value||"").trim();v.fd=dfd.value.trim();v.pat=dpat.value.trim();v.did=did.value.trim();renomear(editD.m);
+ v.g=dtp.value;v.pallet=String(dpal.value||"").trim();v.fd=dfd.value.trim();v.pat=dpat.value.trim();v.did=did.value.trim();v.obs=dobs.value.trim();renomear(editD.m);
 if(ds.value!==v.status)v.auto=false;v.status=ds.value;v.last=dl.value;v.next=dx.value;v.itens={};itens.querySelectorAll("textarea").forEach(t=>v.itens[t.dataset.k]=t.value);v.comps=JSON.parse(JSON.stringify(cw));v.mecs=JSON.parse(JSON.stringify(mw));v.lub=JSON.parse(JSON.stringify(lwd));save(editD.m);render();if(!lub.hidden)lubRender();if(!banco.hidden)bancoRender()};
 add_=null;
 (document.getElementById("add")||{}).onclick=()=>{editM=null;mt.textContent="Nova máquina";mn.value="";ms.value=sec.value||"UFC";mdel.hidden=true;md.showModal()};
@@ -800,13 +803,13 @@ nav.onclick=e=>{
 let CAT=[];try{CAT=JSON.parse(localStorage.getItem("manut-cat-v1"))||[]}catch(e){}
 const saveCat=c=>{try{localStorage.setItem("manut-cat-v1",JSON.stringify(CAT))}catch(e){}if(DB&&c)DB.doc("catalog/"+c.id).set(c).catch(e=>msg("Não foi possível salvar: "+(e&&(e.message||e.code)||"erro"),1))};
 let bt="maq",addOpen=false,editCat=null;
-const SEC=["UFC","UFA","UFB","UFD","UFF","UFE"].map(s=>`<option>${s}</option>`).join("");
+const SEC=["UFA","UFB","UFC","UFD","UFE","UFF"].map(s=>`<option>${s}</option>`).join("");
 function bancoRender(){
  btabs.innerHTML=[["maq","Máquinas"],["cf","Componentes de Manutenção"],["lu","Lubrificantes"]].map(([k,t])=>`<button class="tab" data-bt="${k}" aria-pressed="${bt===k}">${t}</button>`).join("");
  let h="";
  if(bt==="maq"){
   const ms=[...S.machines].filter(m=>!bsec||m.secao===bsec).sort((a,b)=>String(a.name).localeCompare(String(b.name),"pt",{numeric:true}));
-  h=`<div class="f" style="margin-bottom:10px"><label for="bf">Filtrar por seção</label><select id="bf"><option value="">Todas as seções</option>${["UFC","UFA","UFB","UFD","UFF","UFE"].map(s=>`<option${bsec===s?" selected":""}>${s}</option>`).join("")}</select></div>`+(ms.length?ms.map(m=>`<div class="li"><span><b>${esc(m.name)}</b> · Seção ${esc(m.secao||"—")}<br><small>${GRUPOS.map(g=>[g,gdev(m,g).length]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" · ")||"Sem dispositivos"}${(m.devices.reduce((a,d)=>a+((d.lub||[]).length),0)+(m.lub||[]).length)?" \u00b7 "+(m.devices.reduce((a,d)=>a+((d.lub||[]).length),0)+(m.lub||[]).length)+" ponto(s) de lubrifica\u00e7\u00e3o":""}</small></span><span><button class="btn g adm" data-em="${m.id}">Editar</button> <button class="btn g adm" data-dm="${m.id}">Excluir</button></span></div>`).join(""):'<div class="empty">Nenhuma máquina cadastrada.</div>')
+  h=`<div class="f" style="margin-bottom:10px"><label for="bf">Filtrar por seção</label><select id="bf"><option value="">Todas as seções</option>${["UFA","UFB","UFC","UFD","UFE","UFF"].map(s=>`<option${bsec===s?" selected":""}>${s}</option>`).join("")}</select></div>`+(ms.length?ms.map(m=>`<div class="li"><span><b>${esc(m.name)}</b> · Seção ${esc(m.secao||"—")}<br><small>${GRUPOS.map(g=>[g,gdev(m,g).length]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" · ")||"Sem dispositivos"}${(m.devices.reduce((a,d)=>a+((d.lub||[]).length),0)+(m.lub||[]).length)?" \u00b7 "+(m.devices.reduce((a,d)=>a+((d.lub||[]).length),0)+(m.lub||[]).length)+" ponto(s) de lubrifica\u00e7\u00e3o":""}</small></span><span><button class="btn g adm" data-em="${m.id}">Editar</button> <button class="btn g adm" data-dm="${m.id}">Excluir</button></span></div>`).join(""):'<div class="empty">Nenhuma máquina cadastrada.</div>')
   +`<details class="fmw adm"${addOpen?" open":""}><summary>Adicionar máquina</summary><div class="fm"><input id="bn" placeholder="Nome ou código da máquina"><select id="bs">${SEC}</select><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${GRUPOS.map((g,k)=>`<label style="display:block;font-size:13px;color:var(--mu)">${g}<input type="number" min="0" max="30" value="2" id="b${k}"></label>`).join("")}</div><button class="btn" data-add="maq">Adicionar</button></div></details>`;
  }else{
   const L=CAT.filter(c=>c.type===bt);
