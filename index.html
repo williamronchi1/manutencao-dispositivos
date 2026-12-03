@@ -728,7 +728,7 @@ ajadd&&(ajadd.onclick=async()=>{
  const t=ajt.value.trim(),lk=(ajl.value||"").trim();
  if(!ajArq&&!lk){msg("Escolha um arquivo ou cole um link.",1);return}
  if(lk&&!/^https?:\/\//i.test(lk)){msg("O link precisa come\u00e7ar com http:// ou https://",1);return}
- const limpar=()=>{ajt.value="";ajd.value="";ajl.value="";ajfile.value="";ajArq=null;ajfl.textContent="Escolher arquivo"};
+ const limpar=()=>{ajt.value="";ajd.value="";ajl.value="";ajfile.value="";ajArq=null;ajfl.textContent="Escolher arquivo";ajf.open=false};
  if(!ajArq){
   const x={id:String(Date.now()),titulo:t||lk,desc:ajd.value.trim(),link:lk,date:hoje};
   AJ.push(x);ajSave(x);limpar();ajudaRender();msg("Link adicionado.");return;
@@ -827,7 +827,7 @@ banco.onclick=e=>{
  if(a){const n=document.getElementById("bn").value.trim();if(!n){document.getElementById("bn").focus();return}
   if(a.dataset.add==="maq"){const nm=mk(Date.now(),n,"",document.getElementById("bs").value);GRUPOS.forEach((g,k)=>{const v=document.getElementById("b"+k).value;if(v!=="")setQtd(nm,g,Math.max(0,Math.min(30,Math.floor(+v))))});S.machines.push(nm);save(nm);render()}
   else{const c={id:String(Date.now()),type:a.dataset.add,nome:n,codigo:document.getElementById("bc").value.trim(),obs:document.getElementById("bo").value.trim()};CAT.push(c);saveCat(c)}
-  bancoRender();return}
+  addOpen=false;bancoRender();msg(a.dataset.add==="maq"?"Máquina adicionada.":"Item adicionado.");return}
  const em=e.target.closest("[data-em]");
  if(em){editM=S.machines.find(x=>x.id==em.dataset.em);if(editM){mt.textContent="Editar máquina";mn.value=editM.name;ms.value=editM.secao||"UFC";abrirDisp();mdel.hidden=false;md.showModal()}return}
  const dm=e.target.closest("[data-dm]");
