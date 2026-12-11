@@ -186,6 +186,39 @@ input[type=search],.f input,.f select{flex:1;min-width:0;padding:10px 12px;borde
 .hrow{display:flex;gap:6px;justify-content:center}
 .hrow input{width:110px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:inherit}
 .hrow .btn{padding:6px 10px;font-size:12.5px}
+.hbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:2px 10px 10px;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);font-size:13px}
+.vbar{flex:1 1 100%;width:100%;min-width:180px}
+.vbt{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);margin-bottom:3px}
+.vbt b{color:var(--ok);font-size:12.5px}
+.vbg{height:10px;border-radius:999px;background:var(--bd);overflow:hidden}
+.vbg i{display:block;height:100%;border-radius:999px;background:#17a34a}
+.ml{display:flex;flex-direction:column;gap:8px;padding:2px 10px 10px}
+.mrow{display:grid;grid-template-columns:60px minmax(150px,1fr) minmax(0,2.4fr) auto;gap:12px;align-items:center;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--sf)}
+.mth{width:60px;height:60px;border-radius:8px;overflow:hidden;padding:0;border:1px solid var(--bd);background:var(--bg);display:grid;place-items:center;cursor:zoom-in}
+.mth img{width:100%;height:100%;object-fit:cover;display:block}
+.mth.vz{cursor:pointer;font-size:11px;font-weight:600;color:var(--mu);border-style:dashed;text-align:center}
+label.mth.vz:hover{color:var(--ac);border-color:var(--ac)}
+.mth.vz input{display:none}
+.mi{min-width:0;font-size:13px;line-height:1.35}
+.mi b{display:block}
+.mi .cr{display:block;color:var(--ac);font-weight:600;font-size:11.5px;margin-top:2px}
+.mi small{display:block;color:var(--mu);margin-top:2px}
+.mi .qt{font-style:normal;color:var(--ac)}
+.mrow .vu{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin:0;padding:0 0 0 12px;border-top:0;border-left:1px dashed var(--bd)}
+.mrow .vu label{width:auto;flex:0 0 auto}
+.mrow .vu label input[type=date]{width:150px}
+.mrow .vu .vrow input{width:80px}
+.mrow .vu label input[data-vh]{width:120px}
+.mrow .vu .ltag{align-self:center}
+.mrow .vu .vp{align-self:center}
+.mrow .vu .vt{width:auto;align-self:center}
+.mrow>.x{align-self:start}
+@media(max-width:760px){.mrow{grid-template-columns:60px 1fr auto}.mrow .vu{grid-column:1/-1;padding:8px 0 0;border-left:0;border-top:1px dashed var(--bd)}.mrow>.x{grid-row:1;grid-column:3}}
+#fotod .cap{flex-wrap:wrap}
+#fotod .facts{display:flex;gap:8px;margin-left:auto}
+#fotod .facts[hidden]{display:none}
+#fotod .fbt{border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13.5px}
+#fotod #fotoexc{border-color:#f19a93;color:#ffd4d0}
 .kpi .kc[aria-pressed="true"]{outline:2px solid var(--k);outline-offset:-2px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:10px;overflow:hidden;min-width:660px}
 .cal .hd{background:var(--bg);text-align:center;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);padding:8px 2px}
@@ -446,11 +479,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </div>
 <button data-grp="cron" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Cronograma<svg class="chv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 <div class="sub" id="subcron" hidden>
-<button data-v="cron">Cronograma Semanal</button>
-<button data-v="cron2">Cronograma Anual</button>
+<button data-v="cron">Cronograma Manutenção Semanal</button>
+<button data-v="cron2">Cronograma Manutenção Anual</button>
 <button data-v="lub">Cronograma de Lubrificação</button>
-<button data-v="pln">Cronograma de Planicidade</button>
-<button data-v="trc">Cronograma de Trocas</button>
+<button data-v="pln">Cronograma Medição Planicidade</button>
 </div>
 <button data-v="painel" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5 12 12.4l8.7-4.9M12 21.4V12.4"/></svg>Máquinas</button>
 <button data-v="conf" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.5 13H3.3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 6.2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 2.3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.3 1z"/></svg>Configurações</button>
@@ -491,7 +523,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <button type="button" class="cfgi" data-go="banco"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><b>Banco de dados</b><small>Cadastrar máquinas, dispositivos e componentes de manutenção.</small></span></button>
 <button type="button" class="cfgi adm" id="sedit"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.5 13.5a5 5 0 0 0 7.1 0l2.6-2.6a5 5 0 0 0-7.1-7.1l-1.5 1.5"/><path d="M13.5 10.5a5 5 0 0 0-7.1 0l-2.6 2.6a5 5 0 0 0 7.1 7.1l1.5-1.5"/></svg></span><span><b>Links dos cronogramas</b><small id="slinfo"></small></span></button>
 </div>
-<div id="sbox" class="fm adm" hidden style="margin:0 0 22px"><label for="sinp" style="font-size:13px;color:var(--mu)">Endereço do cronograma semanal</label><input id="sinp" type="url" placeholder="https://..."><label for="sinp2" style="font-size:13px;color:var(--mu);margin-top:6px">Endereço do cronograma anual</label><input id="sinp2" type="url" placeholder="https://..."><div class="row"><button type="button" class="btn g" id="scan">Cancelar</button><button type="button" class="btn" id="sok">Salvar link</button></div></div>
+<div id="sbox" class="fm adm" hidden style="margin:0 0 22px"><label for="sinp" style="font-size:13px;color:var(--mu)">Endereço do Cronograma Manutenção Semanal</label><input id="sinp" type="url" placeholder="https://..."><label for="sinp2" style="font-size:13px;color:var(--mu);margin-top:6px">Endereço do Cronograma Manutenção Anual</label><input id="sinp2" type="url" placeholder="https://..."><div class="row"><button type="button" class="btn g" id="scan">Cancelar</button><button type="button" class="btn" id="sok">Salvar link</button></div></div>
 </section>
 <main hidden>
 <p class="psub" style="margin-top:4px">Cada máquina tem sua própria quantidade de Tombadores, Torres e Esquadros. Toque em um dispositivo para ver ou atualizar a manutenção.</p>
@@ -518,17 +550,6 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </div>
 <p id="plinfo" style="margin:10px 0 10px;color:var(--mu);font-size:13px"></p>
 <div class="tw"><table id="pltab"></table></div>
-</section>
-<section id="trc" class="wrap" hidden>
-<p class="psub" style="margin-top:4px">Vida útil dos componentes mecânicos de todos os dispositivos. Componentes controlados por horas usam o horímetro da máquina.</p>
-<div class="kpi" id="trkpi"></div>
-<div class="bar">
-<input type="search" id="trq" placeholder="Buscar máquina, dispositivo ou componente" aria-label="Buscar">
-<select id="trs" aria-label="Seção"><option value="">Todas as seções</option><option>UFA</option><option>UFB</option><option>UFC</option><option>UFD</option><option>UFE</option><option>UFF</option></select>
-</div>
-<p id="trinfo" style="margin:10px 0 10px;color:var(--mu);font-size:13px"></p>
-<div class="tw"><table id="trtab"></table></div>
-<details class="fmw" id="trhw" style="margin-top:18px"><summary>Horímetro das máquinas</summary><div style="padding:0 13px 13px"><p style="margin:0 0 10px;color:var(--mu);font-size:13px">Lance a leitura do horímetro com frequência (toda semana, por exemplo). A data estimada de troca usa a média de horas por dia entre as duas últimas leituras.</p><div class="tw"><table id="trhor"></table></div></div></details>
 </section>
 <section id="lub" class="wrap" hidden>
 <p class="psub" style="margin-top:4px">Pontos de lubrificação das máquinas: lubrificante, periodicidade e próxima data.</p>
@@ -796,7 +817,7 @@ function mapaRender(){
  mtab.innerHTML="<thead><tr><th>Máquina</th>"+H.map(h=>`<th>${h}</th>`).join("")+"</tr></thead><tbody>"+(ms.length?ms.map(m=>`<tr><td><b>${esc(m.name)}</b><br><small>${esc(m.secao||"")}</small></td>${CL.map(([g,k])=>{const i=gdev(m,g)[k];if(i===undefined)return"<td>—</td>";const d=m.devices[i];return `<td class="c ${st(d)}"><b>${fmt(d.next)}</b><br>${LB[st(d)]}</td>`}).join("")}</tr>`).join(""):'<tr><td colspan="9">Nenhuma máquina.</td></tr>')+"</tbody>";
 
 }
-const TIT={dash:"Dashboard",acomp:"Indicadores",ganhos:"Ganhos em reais",painel:"M\u00e1quinas",conf:"Configura\u00e7\u00f5es",ajuda:"Ajuda",banco:"Banco de dados",mapa:"Mapa de manuten\u00e7\u00f5es",lub:"Cronograma de Lubrifica\u00e7\u00e3o",pln:"Cronograma de Planicidade",trc:"Cronograma de Trocas"};
+const TIT={dash:"Dashboard",acomp:"Indicadores",ganhos:"Ganhos em reais",painel:"M\u00e1quinas",conf:"Configura\u00e7\u00f5es",ajuda:"Ajuda",banco:"Banco de dados",mapa:"Mapa de manuten\u00e7\u00f5es",lub:"Cronograma de Lubrifica\u00e7\u00e3o",pln:"Cronograma Medi\u00e7\u00e3o Planicidade"};
 const RESTRITO={conf:1,banco:1,ajuda:1};
 const go=v=>{let w=v===true?"mapa":(TIT[v]?v:"dash");
  if(RESTRITO[w]&&!canW){
@@ -804,13 +825,13 @@ const go=v=>{let w=v===true?"mapa":(TIT[v]?v:"dash");
   try{lgerr.style.display="none";login.hidden=false;lgem.focus()}catch(e){}
   w="dash";try{location.hash=""}catch(e){}
  }
- dash.hidden=w!=="dash";mapa.hidden=w!=="mapa";banco.hidden=w!=="banco";conf.hidden=w!=="conf";ajuda.hidden=w!=="ajuda";lub.hidden=w!=="lub";pln.hidden=w!=="pln";trc.hidden=w!=="trc";acomp.hidden=w!=="acomp";ganhos.hidden=w!=="ganhos";
+ dash.hidden=w!=="dash";mapa.hidden=w!=="mapa";banco.hidden=w!=="banco";conf.hidden=w!=="conf";ajuda.hidden=w!=="ajuda";lub.hidden=w!=="lub";pln.hidden=w!=="pln";acomp.hidden=w!=="acomp";ganhos.hidden=w!=="ganhos";
  document.querySelector("main").hidden=w!=="painel";
  document.querySelectorAll("#nav button[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===w)));
  if(typeof secRender==="function")secRender();
  ptitle.textContent=TIT[w];whoRender();
  side.classList.remove("open");fecharOvl();
- if(w==="dash")dashRender();if(w==="mapa")mapaRender();if(w==="banco")bancoRender();if(w==="conf")slinfoRender();if(w==="ajuda")ajudaRender();if(w==="lub")lubRender();if(w==="pln"&&typeof plnPage==="function")plnPage();if(w==="trc"&&typeof trPage==="function")trPage();if(w==="acomp")acompRender();if(w==="ganhos")ganRender();
+ if(w==="dash")dashRender();if(w==="mapa")mapaRender();if(w==="banco")bancoRender();if(w==="conf")slinfoRender();if(w==="ajuda")ajudaRender();if(w==="lub")lubRender();if(w==="pln"&&typeof plnPage==="function")plnPage();if(w==="acomp")acompRender();if(w==="ganhos")ganRender();
  if(w==="acomp"||w==="ganhos"){const gb=document.querySelector('[data-grp="acp"]');if(gb){gb.setAttribute("aria-expanded","true");subacp.hidden=false}}
  scrollTo(0,0)};
 let ovl=null;
@@ -820,10 +841,10 @@ mbtn.onclick=()=>{
  if(ab){ovl=document.createElement("div");ovl.className="ovl";ovl.onclick=()=>{side.classList.remove("open");fecharOvl()};document.body.appendChild(ovl)}
  else fecharOvl();
 };
-const CRONS={semanal:["link","semanal",()=>sinp],anual:["link2","anual",()=>sinp2]};
+const CRONS={semanal:["link","Cronograma Manuten\u00e7\u00e3o Semanal",()=>sinp],anual:["link2","Cronograma Manuten\u00e7\u00e3o Anual",()=>sinp2]};
 function abrirCron(qual){
  const c=CRONS[qual]||CRONS.semanal,u=CFGG[c[0]];
- if(!u){msg("Cadastre o endere\u00e7o do cronograma "+c[1]+" em Configura\u00e7\u00f5es.",1);
+ if(!u){msg("Cadastre o endere\u00e7o do "+c[1]+" em Configura\u00e7\u00f5es.",1);
   go("conf");if(canW){sinp.value=CFGG.link||"";sinp2.value=CFGG.link2||"";sbox.hidden=false;c[2]().focus()}return}
  abrirLink(u);
 }
@@ -1967,12 +1988,13 @@ function vuInfo(c,m){
  const vida=vuVida(c),un=vuUn(c),o={vida:vida,un:un,prev:"",usado:null,resta:null,k:"semdata",nota:""};
  if(!vida){o.nota="Vida útil não definida";return o}
  if(!c.inst){o.nota="Informe a data de instalação";return o}
- if(un==="m"){o.prev=addMeses(c.inst,vida);o.k=o.prev<hoje?"atrasada":(o.prev<=addDias(hoje,30)?"atencao":"ok");return o}
+ if(un==="m"){o.prev=addMeses(c.inst,vida);{const tot=diasEntre(c.inst,o.prev);o.pct=tot>0?Math.max(0,Math.min(100,Math.round(100-diasEntre(c.inst,hoje)/tot*100))):0}o.k=o.prev<hoje?"atrasada":(o.prev<=addDias(hoje,30)?"atencao":"ok");return o}
  const u=horUlt(m);
  if(!u){o.nota="Lance o horímetro da máquina";return o}
  if(c.instH===""||c.instH==null){o.nota="Informe o horímetro na instalação";return o}
  o.usado=Math.max(0,gnum(u.h)-gnum(c.instH));o.resta=vida-o.usado;
  const r=horRitmo(m);if(r>0)o.prev=o.resta<=0?u.data:addDias(u.data,Math.ceil(o.resta/r));
+ o.pct=Math.max(0,Math.min(100,Math.round(100-o.usado/vida*100)));
  o.k=o.resta<=0?"atrasada":((o.prev&&o.prev<=addDias(hoje,30))||o.resta<=vida*0.1?"atencao":"ok");
  return o;
 }
@@ -1991,11 +2013,12 @@ function vuCatCampos(vida,un,aV,aU){
  return `<div class="vcat"><input type="number" min="0" step="1" ${aV} value="${esc(vida||"")}" placeholder="Vida útil padrão (opcional)"><select ${aU}><option value="m"${un!=="h"?" selected":""}>meses</option><option value="h"${un==="h"?" selected":""}>horas de máquina</option></select></div>`;
 }
 // ---- na ficha do dispositivo ----
+function vuBar(o){if(o.pct==null)return "";return `<div class="vbar" role="img" aria-label="Vida útil restante: ${o.pct}%"><div class="vbt"><span>Vida útil restante</span><b>${o.pct}%</b></div><div class="vbg"><i style="width:${o.pct}%"></i></div></div>`}
 function vuHtml(c,j){
  const m=editD&&editD.m,o=vuInfo(c,m),k=vuCat(c),own=+c.vida>0;
  const hist=(c.trocas||[]).length?`<span class="vp">${c.trocas.length} troca(s) anterior(es)</span>`:"";
- if(!canW)return `<div class="vu">${vuTag(o.k)}${c.inst?`<span class="vp">Instalado em ${fmt(c.inst)}${o.un==="h"&&c.instH!==""&&c.instH!=null?" com "+nH(gnum(c.instH)):""}</span>`:""}${o.vida?`<span class="vp">Vida útil: ${o.vida} ${unTxt(o.un,o.vida)}</span>`:""}${vuLinhas(o)}${hist}</div>`;
- return `<div class="vu">${vuTag(o.k)}
+ if(!canW)return `<div class="vu">${vuBar(o)}${vuTag(o.k)}${c.inst?`<span class="vp">Instalado em ${fmt(c.inst)}${o.un==="h"&&c.instH!==""&&c.instH!=null?" com "+nH(gnum(c.instH)):""}</span>`:""}${o.vida?`<span class="vp">Vida útil: ${o.vida} ${unTxt(o.un,o.vida)}</span>`:""}${vuLinhas(o)}${hist}</div>`;
+ return `<div class="vu">${vuBar(o)}${vuTag(o.k)}
 <label>Instalado em<input type="date" data-vi="${j}" value="${esc(c.inst||"")}"></label>
 <label>Vida útil<span class="vrow"><input type="number" min="0" step="1" inputmode="numeric" data-vv="${j}" value="${own?esc(c.vida):""}" placeholder="${k&&+k.vida>0?esc(k.vida):"Ex.: 12"}"><select data-vn="${j}"><option value="m"${o.un!=="h"?" selected":""}>meses</option><option value="h"${o.un==="h"?" selected":""}>horas</option></select></span></label>
 ${o.un==="h"?`<label>Horímetro na instalação (h)<input type="number" min="0" step="1" inputmode="numeric" data-vh="${j}" value="${esc(c.instH==null?"":c.instH)}" placeholder="Ex.: 12500"></label>`:""}
@@ -2005,10 +2028,47 @@ ${c.inst&&o.vida?`<button type="button" class="btn g vt" data-vt="${j}">Registra
 }
 const _listRenderVu=listRender;
 listRender=function(id){
- _listRenderVu(id);
- if(id!=="mec")return;
+ if(id!=="mec")return _listRenderVu(id);
  const el=document.getElementById("mec");if(!el)return;
- el.querySelectorAll(".mcard").forEach((card,j)=>{const c=mw[j];if(!c)return;const ds=card.querySelector(".ds");if(ds)ds.insertAdjacentHTML("beforeend",vuHtml(c,j))});
+ const A=mw;
+ el.innerHTML=horHtml()+(A.length?'<div class="ml">'+A.map((c,j)=>{
+  const f=fotoDe(c),ob=obsDe(c);
+  const th=f?`<button type="button" class="mth" data-zoom="${esc(f)}" data-zn="${esc(c.n)}" data-fj="${j}" aria-label="Abrir foto de ${esc(c.n)}"><img src="${esc(f)}" alt="" loading="lazy"></button>`
+   :(canW?`<label class="mth vz" title="Adicionar foto"><input type="file" accept="image/*" data-fp="${j}" aria-label="Adicionar foto de ${esc(c.n)}"><span>+ Foto</span></label>`:'<span class="mth vz"><span>Sem foto</span></span>');
+  return `<div class="mrow">${th}<div class="mi"><b>${c.q&&+c.q!==1?'<i class="qt">'+esc(c.q)+'\u00d7</i> ':""}${esc(c.n)}</b>${c.f?`<span class="cr">C\u00f3d. req. ${esc(c.f)}</span>`:""}${ob?`<small>${esc(ob)}</small>`:""}</div>${vuHtml(c,j)}${canW?`<button type="button" class="x" data-cx="mec|${j}" aria-label="Remover componente">\u00d7</button>`:""}</div>`;
+ }).join("")+'</div>':`<div class="rr"><small>${CFG.mec.vazio}</small></div>`)+(canW?form("mec"):"");
+};
+// ---- foto ampliada: mudar ou excluir ----
+let fotoJ=-1;
+fotod.querySelector(".cap").insertAdjacentHTML("beforeend",'<span class="facts" id="facts" hidden><label class="fbt"><input type="file" accept="image/*" id="fotofile" hidden>Mudar foto</label><button type="button" id="fotoexc">Excluir foto</button></span>');
+const fcap=fotod.querySelector(".cap");fcap.insertBefore(facts,fotox);
+itens.addEventListener("click",e=>{
+ const z=e.target.closest("[data-zoom]");if(!z)return;
+ fotoJ=z.dataset.fj!==undefined?+z.dataset.fj:-1;
+ facts.hidden=!(canW&&fotoJ>=0&&mw[fotoJ]);
+},true);
+fotod.addEventListener("close",()=>{fotoJ=-1;facts.hidden=true});
+fotofile.onchange=async()=>{
+ const f=fotofile.files&&fotofile.files[0];fotofile.value="";
+ const c=mw[fotoJ];if(!f||!c||!canW)return;
+ if(!/^image\//.test(f.type)){msg("Envie uma imagem.",1);return}
+ if(!AS){msg("O envio de imagem n\u00e3o est\u00e1 dispon\u00edvel neste acesso.",1);return}
+ msg("Enviando a foto...");
+ try{
+  const r=await AS.upload(f);
+  const cat=CAT.find(x=>String(x.id)===String(c.cid));
+  if(c.foto||!cat)c.foto=r.url;else{cat.foto=r.url;saveCat(cat)}
+  cSave();listRender("mec");fotoi.src=r.url;msg("Foto trocada.");
+ }catch(err){msg("Falha no envio: "+((err&&(err.message||err.code))||"erro"),1)}
+};
+fotoexc.onclick=()=>{
+ const c=mw[fotoJ];if(!c||!canW)return;
+ const cat=CAT.find(x=>String(x.id)===String(c.cid));
+ const doCat=!c.foto&&cat&&cat.foto;
+ const t0=cfy.textContent;cfy.textContent="Sim, excluir foto";cfd.addEventListener("close",()=>{cfy.textContent=t0},{once:true});
+ ask(doCat?"Esta foto vem do cadastro de "+c.n+" no Banco de dados. Ela vai sumir de todos os dispositivos que usam este componente. Excluir mesmo assim?":"Excluir a foto de "+c.n+"?",()=>{
+  if(c.foto)delete c.foto;else if(cat){delete cat.foto;saveCat(cat)}
+  cSave();fotod.close();listRender("mec");msg("Foto exclu\u00edda.")});
 };
 function vuTroca(c){ // registra a troca hoje e fecha a ação automática ligada a ela
  const m=editD.m;c.trocas=(c.trocas||[]).concat(c.inst?[c.inst]:[]);c.inst=hoje;
@@ -2063,61 +2123,26 @@ function vuCheck(){
  msg(n+" ação(ões) programada(s) criada(s) para componentes com vida útil vencida.");
  render();
 }
-// ---- página Cronograma de Trocas ----
-let trSit="";
-const TRKPI=[["todos","Componentes","ac","#e4eef8"],["atrasada","Vencidos","er","var(--erb)"],["atencao","Trocar em breve","wa","var(--wab)"],["semdata","Sem previsão","mu","var(--bg)"]];
-function trTodos(){
- const out=[];
- S.machines.forEach(m=>(m.devices||[]).forEach((d,i)=>(d.mecs||[]).forEach((c,j)=>out.push({m:m,i:i,j:j,c:c,d:d,o:vuInfo(c,m)}))));
- return out;
+// ---- horímetro da máquina, dentro da ficha (aparece quando algum componente usa horas) ----
+function horHtml(){
+ const m=editD&&editD.m;if(!m||!mw.some(c=>vuUn(c)==="h"))return "";
+ const u=horUlt(m),r=horRitmo(m);
+ return `<div class="hbox"><span><b>Horímetro de ${esc(m.name)}:</b> ${u?nH(gnum(u.h))+" em "+fmt(u.data):"sem leitura"}${r?" · média "+r.toLocaleString("pt-BR",{maximumFractionDigits:1})+" h/dia":""}</span>${canW?`<span class="hrow"><input type="number" min="0" step="1" inputmode="numeric" id="hnv" placeholder="Nova leitura (h)" aria-label="Nova leitura do horímetro"><button type="button" class="btn g" id="hlc">Lançar hoje</button></span>`:""}</div>`;
 }
-function trPage(){
- if(!document.getElementById("trtab"))return;
- const sc=trs.value,q=(trq.value||"").trim().toLowerCase();
- // horímetro
- const ms=S.machines.filter(m=>!sc||m.secao===sc).sort((a,b)=>String(a.name).localeCompare(String(b.name),"pt",{numeric:true}));
- trhor.innerHTML='<thead><tr><th>Máquina</th><th>Seção</th><th>Última leitura</th><th>Data</th><th>Média por dia</th>'+(canW?'<th>Nova leitura (h)</th>':"")+'</tr></thead><tbody>'
-  +(ms.length?ms.map(m=>{const u=horUlt(m),r=horRitmo(m);
-   return `<tr><td>${esc(m.name)}</td><td>${esc(m.secao||"—")}</td><td>${u?nH(gnum(u.h)):"—"}</td><td>${u?fmt(u.data):"—"}</td><td>${r?r.toLocaleString("pt-BR",{maximumFractionDigits:1})+" h":"—"}</td>`
-   +(canW?`<td><span class="hrow"><input type="number" min="0" step="1" inputmode="numeric" data-hm="${esc(String(m.id))}" placeholder="${u?esc(String(Math.round(gnum(u.h)))):"Ex.: 12500"}"><button type="button" class="btn g" data-hb="${esc(String(m.id))}">Lançar hoje</button></span></td>`:"")+`</tr>`}).join("")
-  :'<tr><td colspan="6" style="text-align:center;color:var(--mu)">Nenhuma máquina.</td></tr>')+'</tbody>';
- // componentes
- const T=trTodos().filter(r=>!sc||r.m.secao===sc);
- const cnt=k=>k==="todos"?T.length:T.filter(r=>r.o.k===k).length;
- trkpi.innerHTML=TRKPI.map(([k,t,cor,bg])=>`<button type="button" class="kc" data-tk="${k}" aria-pressed="${(k==="todos"?"":k)===trSit}" style="--k:var(--${cor});--kb:${bg}"><span class="t"><span>${t}</span><b>${cnt(k)}</b></span></button>`).join("");
- const ORDT={atrasada:0,atencao:1,ok:2,semdata:3};
- const L=T.filter(r=>(!trSit||r.o.k===trSit)&&(!q||[r.m.name,r.d.n,r.c.n].some(v=>String(v||"").toLowerCase().includes(q))))
-  .sort((a,b)=>ORDT[a.o.k]-ORDT[b.o.k]||String(a.o.prev||"9999").localeCompare(String(b.o.prev||"9999"))||String(a.m.name).localeCompare(String(b.m.name),"pt",{numeric:true}));
- trinfo.textContent=L.length+" componente(s) listado(s) de "+T.length+"."+(canW?" Toque numa linha para abrir a ficha do dispositivo.":"");
- trtab.innerHTML='<thead><tr><th>Máquina</th><th>Dispositivo</th><th>Componente</th><th>Vida útil</th><th>Instalado em</th><th>Uso</th><th>Troca prevista</th><th>Situação</th></tr></thead><tbody>'
-  +(L.length?L.map(r=>{const o=r.o;
-   const uso=o.un==="h"?(o.usado!=null?nH(o.usado):"—"):(r.c.inst?Math.max(0,Math.floor(diasEntre(r.c.inst,hoje)/30.4))+" "+unTxt("m",Math.floor(diasEntre(r.c.inst,hoje)/30.4)):"—");
-   return `<tr data-tm="${esc(String(r.m.id))}" data-ti="${r.i}"><td>${esc(r.m.name)}</td><td>${esc(r.d.n||"—")}</td><td>${esc(r.c.n||"—")}</td><td>${o.vida?o.vida.toLocaleString("pt-BR")+" "+unTxt(o.un,o.vida):"—"}</td><td>${r.c.inst?fmt(r.c.inst):"—"}</td><td>${uso}</td><td>${o.prev?fmt(o.prev):"—"}</td><td>${vuTag(o.k)}${o.nota&&o.k==="semdata"?`<br><small style="color:var(--mu)">${esc(o.nota)}</small>`:""}</td></tr>`}).join("")
-  :'<tr><td colspan="8" style="text-align:center;color:var(--mu)">Nenhum componente encontrado.</td></tr>')+'</tbody>';
-}
-trkpi.onclick=e=>{const b=e.target.closest("[data-tk]");if(!b)return;const k=b.dataset.tk==="todos"?"":b.dataset.tk;trSit=trSit===k?"":k;trPage()};
-trq.oninput=trPage;trs.onchange=trPage;
-trhor.onclick=e=>{
- const b=e.target.closest("[data-hb]");if(!b||!canW)return;
- const m=S.machines.find(x=>String(x.id)===b.dataset.hb);const inp=trhor.querySelector('[data-hm="'+b.dataset.hb+'"]');
- if(!m||!inp)return;
- const v=String(inp.value||"").trim();if(v===""||!(+v>=0)){msg("Digite a leitura do horímetro em horas.",1);inp.focus();return}
+function horLancar(){
+ const m=editD&&editD.m;if(!m||!canW)return;
+ const v=String(hnv.value||"").trim();if(v===""||!(+v>=0)){msg("Digite a leitura do horímetro em horas.",1);hnv.focus();return}
  const u=horUlt(m);
  const grava=()=>{m.hor=(m.hor||[]).filter(r=>r.data!==hoje);m.hor.push({data:hoje,h:String(Math.round(+v))});
-  if(m.hor.length>60)m.hor=m.hor.slice(-60);save(m);trPage();render();msg("Horímetro de "+m.name+" lançado: "+nH(+v)+".")};
- if(u&&+v<gnum(u.h)){const t0=cfy.textContent;cfy.textContent="Gravar mesmo assim";cfd.addEventListener("close",()=>{cfy.textContent=t0},{once:true});ask("A leitura ("+nH(+v)+") é menor que a anterior ("+nH(gnum(u.h))+" em "+fmt(u.data)+"). Se o horímetro foi trocado ou zerado, as horas de uso dos componentes vão ficar erradas. Gravar mesmo assim?",grava)}
+  if(m.hor.length>60)m.hor=m.hor.slice(-60);save(m);listRender("mec");msg("Horímetro de "+m.name+" lançado: "+nH(+v)+".")};
+ if(u&&+v<gnum(u.h)){const t0=cfy.textContent;cfy.textContent="Gravar mesmo assim";cfd.addEventListener("close",()=>{cfy.textContent=t0},{once:true});
+  ask("A leitura ("+nH(+v)+") é menor que a anterior ("+nH(gnum(u.h))+" em "+fmt(u.data)+"). Se o horímetro foi trocado ou zerado, as horas de uso dos componentes vão ficar erradas. Gravar mesmo assim?",grava)}
  else grava();
-};
-trhor.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.hm!==undefined){e.preventDefault();const b=trhor.querySelector('[data-hb="'+e.target.dataset.hm+'"]');if(b)b.click()}});
-trtab.onclick=e=>{
- const tr=e.target.closest("[data-tm]");if(!tr)return;
- const m=S.machines.find(x=>String(x.id)===tr.dataset.tm);if(!m)return;
- abrirFicha(m,+tr.dataset.ti);
- const el=document.getElementById("mec");if(el){const dt=el.closest("details");if(dt)dt.open=true;setTimeout(()=>el.scrollIntoView({block:"nearest"}),60)}
-};
-const _rTr=render;render=function(){_rTr();if(!trc.hidden)trPage();clearTimeout(vuT);vuT=setTimeout(vuCheck,800)};
-dd.addEventListener("close",()=>{if(!trc.hidden)trPage();clearTimeout(vuT);vuT=setTimeout(vuCheck,800)});
-if(location.hash==="#trc")go("trc");
+}
+itens.addEventListener("click",e=>{if(e.target.closest("#hlc"))horLancar()});
+itens.addEventListener("keydown",e=>{if(e.target.id==="hnv"&&e.key==="Enter"){e.preventDefault();horLancar()}});
+const _rVu=render;render=function(){_rVu();clearTimeout(vuT);vuT=setTimeout(vuCheck,800)};
+dd.addEventListener("close",()=>{clearTimeout(vuT);vuT=setTimeout(vuCheck,800)});
 
 </script>
 </body>
