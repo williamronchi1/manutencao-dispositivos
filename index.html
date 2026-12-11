@@ -1616,7 +1616,7 @@ function anxRender(){
 function relRender(){
  const el=document.getElementById("rel");if(!el)return;
  const v=editD.m.devices[editD.i],L=v.relatorios||[];
- el.innerHTML=(L.length?L.map((r,j)=>`<div class="rr"><button type="button" class="lk" data-pv="${esc(r.url)}|${esc(r.name)}">${esc(r.name)}</button><small>${fmt(r.date)}</small>${SM&&canW?`<button type="button" class="btn g ler" data-ler="${j}">Ler e preencher</button>`:""}${canW?`<button type="button" class="x" data-x="${j}" aria-label="Remover">×</button>`:""}</div>`).join(""):'<div class="rr"><small>Nenhum relatório enviado.</small></div>')+(AS&&canW?'<label class="up"><input type="file" id="rf" accept="application/pdf,.pdf"><span class="btn g">Enviar PDF</span> <small id="rs"></small></label>':"");
+ el.innerHTML=(L.length?L.map((r,j)=>`<div class="rr"><button type="button" class="lk" data-pv="${esc(r.url)}|${esc(r.name)}">${esc(r.name)}</button><small>${fmt(r.date)}</small>${canW?`<button type="button" class="btn g ler" data-ler="${j}">Ler e preencher</button>`:""}${canW?`<button type="button" class="x" data-x="${j}" aria-label="Remover">×</button>`:""}</div>`).join(""):'<div class="rr"><small>Nenhum relatório enviado.</small></div>')+(AS&&canW?'<label class="up"><input type="file" id="rf" accept="application/pdf,.pdf"><span class="btn g">Enviar PDF</span> <small id="rs"></small></label>':"");
 }
 itens.onchange=async e=>{
  const anexo=e.target.id==="af";
@@ -1628,7 +1628,7 @@ itens.onchange=async e=>{
   catch(err){msg("Falha no envio: "+(err.message||err.code||""),1);anxRender()}
   return;
  }
- try{const r=await AS.upload(f,{type:"application/pdf"});const v=editD.m.devices[editD.i];(v.relatorios=v.relatorios||[]).push({id:r.id,name:f.name,url:r.url,date:hoje});save(editD.m);render();relRender();if(SM)lerPdf(f)}
+ try{const r=await AS.upload(f,{type:"application/pdf"});const v=editD.m.devices[editD.i];(v.relatorios=v.relatorios||[]).push({id:r.id,name:f.name,url:r.url,date:hoje});save(editD.m);render();relRender();lerPdf(f)}
  catch(err){msg("Falha no envio: "+(err.message||err.code||""),1);relRender()}
 };
 itens.onclick=e=>{
