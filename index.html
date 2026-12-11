@@ -176,6 +176,16 @@ input[type=search],.f input,.f select{flex:1;min-width:0;padding:10px 12px;borde
 .vu .vp b{color:var(--tx)}
 .vu .ltag{white-space:normal}
 .vu .vt{padding:5px 9px;font-size:12px;width:100%}
+.vu .vrow{display:flex;gap:6px;margin-top:2px}
+.vu .vrow input{margin:0;flex:1;min-width:0}
+.vu select{padding:6px 4px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:inherit;font-size:12.5px}
+.vcat{display:grid;grid-template-columns:1fr 170px;gap:8px}
+.vcat input,.vcat select{padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;width:100%}
+#trtab tbody tr{cursor:pointer}
+#trtab tbody tr:hover td{background:var(--bg)}
+.hrow{display:flex;gap:6px;justify-content:center}
+.hrow input{width:110px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:inherit}
+.hrow .btn{padding:6px 10px;font-size:12.5px}
 .kpi .kc[aria-pressed="true"]{outline:2px solid var(--k);outline-offset:-2px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:10px;overflow:hidden;min-width:660px}
 .cal .hd{background:var(--bg);text-align:center;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);padding:8px 2px}
@@ -440,6 +450,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <button data-v="cron2">Cronograma Anual</button>
 <button data-v="lub">Cronograma de Lubrificação</button>
 <button data-v="pln">Cronograma de Planicidade</button>
+<button data-v="trc">Cronograma de Trocas</button>
 </div>
 <button data-v="painel" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5 12 12.4l8.7-4.9M12 21.4V12.4"/></svg>Máquinas</button>
 <button data-v="conf" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.5 13H3.3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 6.2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 2.3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.3 1z"/></svg>Configurações</button>
@@ -507,6 +518,17 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </div>
 <p id="plinfo" style="margin:10px 0 10px;color:var(--mu);font-size:13px"></p>
 <div class="tw"><table id="pltab"></table></div>
+</section>
+<section id="trc" class="wrap" hidden>
+<p class="psub" style="margin-top:4px">Vida útil dos componentes mecânicos de todos os dispositivos. Componentes controlados por horas usam o horímetro da máquina.</p>
+<div class="kpi" id="trkpi"></div>
+<div class="bar">
+<input type="search" id="trq" placeholder="Buscar máquina, dispositivo ou componente" aria-label="Buscar">
+<select id="trs" aria-label="Seção"><option value="">Todas as seções</option><option>UFA</option><option>UFB</option><option>UFC</option><option>UFD</option><option>UFE</option><option>UFF</option></select>
+</div>
+<p id="trinfo" style="margin:10px 0 10px;color:var(--mu);font-size:13px"></p>
+<div class="tw"><table id="trtab"></table></div>
+<details class="fmw" id="trhw" style="margin-top:18px"><summary>Horímetro das máquinas</summary><div style="padding:0 13px 13px"><p style="margin:0 0 10px;color:var(--mu);font-size:13px">Lance a leitura do horímetro com frequência (toda semana, por exemplo). A data estimada de troca usa a média de horas por dia entre as duas últimas leituras.</p><div class="tw"><table id="trhor"></table></div></div></details>
 </section>
 <section id="lub" class="wrap" hidden>
 <p class="psub" style="margin-top:4px">Pontos de lubrificação das máquinas: lubrificante, periodicidade e próxima data.</p>
@@ -774,7 +796,7 @@ function mapaRender(){
  mtab.innerHTML="<thead><tr><th>Máquina</th>"+H.map(h=>`<th>${h}</th>`).join("")+"</tr></thead><tbody>"+(ms.length?ms.map(m=>`<tr><td><b>${esc(m.name)}</b><br><small>${esc(m.secao||"")}</small></td>${CL.map(([g,k])=>{const i=gdev(m,g)[k];if(i===undefined)return"<td>—</td>";const d=m.devices[i];return `<td class="c ${st(d)}"><b>${fmt(d.next)}</b><br>${LB[st(d)]}</td>`}).join("")}</tr>`).join(""):'<tr><td colspan="9">Nenhuma máquina.</td></tr>')+"</tbody>";
 
 }
-const TIT={dash:"Dashboard",acomp:"Indicadores",ganhos:"Ganhos em reais",painel:"M\u00e1quinas",conf:"Configura\u00e7\u00f5es",ajuda:"Ajuda",banco:"Banco de dados",mapa:"Mapa de manuten\u00e7\u00f5es",lub:"Cronograma de Lubrifica\u00e7\u00e3o",pln:"Cronograma de Planicidade"};
+const TIT={dash:"Dashboard",acomp:"Indicadores",ganhos:"Ganhos em reais",painel:"M\u00e1quinas",conf:"Configura\u00e7\u00f5es",ajuda:"Ajuda",banco:"Banco de dados",mapa:"Mapa de manuten\u00e7\u00f5es",lub:"Cronograma de Lubrifica\u00e7\u00e3o",pln:"Cronograma de Planicidade",trc:"Cronograma de Trocas"};
 const RESTRITO={conf:1,banco:1,ajuda:1};
 const go=v=>{let w=v===true?"mapa":(TIT[v]?v:"dash");
  if(RESTRITO[w]&&!canW){
@@ -782,13 +804,13 @@ const go=v=>{let w=v===true?"mapa":(TIT[v]?v:"dash");
   try{lgerr.style.display="none";login.hidden=false;lgem.focus()}catch(e){}
   w="dash";try{location.hash=""}catch(e){}
  }
- dash.hidden=w!=="dash";mapa.hidden=w!=="mapa";banco.hidden=w!=="banco";conf.hidden=w!=="conf";ajuda.hidden=w!=="ajuda";lub.hidden=w!=="lub";pln.hidden=w!=="pln";acomp.hidden=w!=="acomp";ganhos.hidden=w!=="ganhos";
+ dash.hidden=w!=="dash";mapa.hidden=w!=="mapa";banco.hidden=w!=="banco";conf.hidden=w!=="conf";ajuda.hidden=w!=="ajuda";lub.hidden=w!=="lub";pln.hidden=w!=="pln";trc.hidden=w!=="trc";acomp.hidden=w!=="acomp";ganhos.hidden=w!=="ganhos";
  document.querySelector("main").hidden=w!=="painel";
  document.querySelectorAll("#nav button[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===w)));
  if(typeof secRender==="function")secRender();
  ptitle.textContent=TIT[w];whoRender();
  side.classList.remove("open");fecharOvl();
- if(w==="dash")dashRender();if(w==="mapa")mapaRender();if(w==="banco")bancoRender();if(w==="conf")slinfoRender();if(w==="ajuda")ajudaRender();if(w==="lub")lubRender();if(w==="pln"&&typeof plnPage==="function")plnPage();if(w==="acomp")acompRender();if(w==="ganhos")ganRender();
+ if(w==="dash")dashRender();if(w==="mapa")mapaRender();if(w==="banco")bancoRender();if(w==="conf")slinfoRender();if(w==="ajuda")ajudaRender();if(w==="lub")lubRender();if(w==="pln"&&typeof plnPage==="function")plnPage();if(w==="trc"&&typeof trPage==="function")trPage();if(w==="acomp")acompRender();if(w==="ganhos")ganRender();
  if(w==="acomp"||w==="ganhos"){const gb=document.querySelector('[data-grp="acp"]');if(gb){gb.setAttribute("aria-expanded","true");subacp.hidden=false}}
  scrollTo(0,0)};
 let ovl=null;
@@ -1136,9 +1158,9 @@ function bancoRender(){
  }else{
   const L=CAT.filter(c=>c.type===bt);
   h=(L.length?L.map(c=>String(c.id)===String(editCat)
-   ?`<div class="li" style="display:block"><div class="cf2" style="padding:0"><input data-g="n" value="${esc(c.nome)}" placeholder="Nome"><input data-g="c" value="${esc(c.codigo||"")}" placeholder="Código requisição (opcional)"><input data-g="o" value="${esc(c.obs||"")}" placeholder="Observação (opcional)"></div><div class="row"><button type="button" class="btn g" data-ecx="1">Cancelar</button><button type="button" class="btn" data-eok="${c.id}">Salvar</button></div></div>`
-   :`<div class="li"><span><b>${esc(c.nome)}</b>${c.codigo?' · <b style="color:var(--ac)">'+'Cód. req. '+esc(c.codigo)+"</b>":""}${c.obs?`<br><small>${esc(c.obs)}</small>`:""}</span><span class="adm" style="display:flex;gap:8px"><button class="btn g" data-ec="${c.id}">Editar</button><button class="btn g" data-dc="${c.id}">Remover</button></span></div>`).join(""):'<div class="empty">Nada cadastrado ainda.</div>')
-  +`<details class="fmw adm"${addOpen?" open":""}><summary>Adicionar ${bt==="lu"?"lubrificante":bt==="cm"?"componente do dispositivo":"componente de manutenção"}</summary><div class="fm"><input id="bn" placeholder="${bt==="lu"?"Tipo (ex.: Graxa EP2)":"Nome"}"><input id="bc" placeholder="Código requisição (opcional)"><input id="bo" placeholder="Observação (opcional)"><button class="btn" data-add="${bt}">Adicionar</button></div></details>`;
+   ?`<div class="li" style="display:block"><div class="cf2" style="padding:0"><input data-g="n" value="${esc(c.nome)}" placeholder="Nome"><input data-g="c" value="${esc(c.codigo||"")}" placeholder="Código requisição (opcional)"><input data-g="o" value="${esc(c.obs||"")}" placeholder="Observação (opcional)">${c.type==="cf"&&typeof vuCatCampos==="function"?vuCatCampos(c.vida,c.un,'data-g="v"','data-g="u"'):""}</div><div class="row"><button type="button" class="btn g" data-ecx="1">Cancelar</button><button type="button" class="btn" data-eok="${c.id}">Salvar</button></div></div>`
+   :`<div class="li"><span><b>${esc(c.nome)}</b>${c.codigo?' · <b style="color:var(--ac)">'+'Cód. req. '+esc(c.codigo)+"</b>":""}${c.obs?`<br><small>${esc(c.obs)}</small>`:""}${c.type==="cf"&&+c.vida>0?"<br><small>Vida útil: "+(+c.vida).toLocaleString("pt-BR")+" "+(c.un==="h"?"horas de máquina":"meses")+"</small>":""}</span><span class="adm" style="display:flex;gap:8px"><button class="btn g" data-ec="${c.id}">Editar</button><button class="btn g" data-dc="${c.id}">Remover</button></span></div>`).join(""):'<div class="empty">Nada cadastrado ainda.</div>')
+  +`<details class="fmw adm"${addOpen?" open":""}><summary>Adicionar ${bt==="lu"?"lubrificante":bt==="cm"?"componente do dispositivo":"componente de manutenção"}</summary><div class="fm"><input id="bn" placeholder="${bt==="lu"?"Tipo (ex.: Graxa EP2)":"Nome"}"><input id="bc" placeholder="Código requisição (opcional)"><input id="bo" placeholder="Observação (opcional)">${bt==="cf"&&typeof vuCatCampos==="function"?vuCatCampos("","m",'id="bv"','id="bu"'):""}<button class="btn" data-add="${bt}">Adicionar</button></div></details>`;
  }
  bcont.innerHTML=h;const fm0=bcont.querySelector(".fmw")||bcont.querySelector(".fm");if(fm0){fm0.style.marginTop="0";fm0.style.marginBottom="12px";bcont.prepend(fm0)}
 }
@@ -1148,7 +1170,7 @@ banco.onclick=e=>{
  const a=e.target.closest("[data-add]");
  if(a){const n=document.getElementById("bn").value.trim();if(!n){document.getElementById("bn").focus();return}
   if(a.dataset.add==="maq"){const nm=mk(Date.now(),n,"",document.getElementById("bs").value);GRUPOS.forEach((g,k)=>{const v=document.getElementById("b"+k).value;if(v!=="")setQtd(nm,g,Math.max(0,Math.min(30,Math.floor(+v))))});S.machines.push(nm);save(nm);render()}
-  else{const c={id:String(Date.now()),type:a.dataset.add,nome:n,codigo:document.getElementById("bc").value.trim(),obs:document.getElementById("bo").value.trim()};CAT.push(c);saveCat(c)}
+  else{const c={id:String(Date.now()),type:a.dataset.add,nome:n,codigo:document.getElementById("bc").value.trim(),obs:document.getElementById("bo").value.trim()};if(c.type==="cf"){const bv=document.getElementById("bv"),bu=document.getElementById("bu");if(bv&&+bv.value>0){c.vida=String(Math.floor(+bv.value));c.un=bu?bu.value:"m"}}CAT.push(c);saveCat(c)}
   addOpen=false;bancoRender();msg(a.dataset.add==="maq"?"Máquina adicionada.":"Item adicionado.");return}
  const em=e.target.closest("[data-em]");
  if(em){editM=S.machines.find(x=>x.id==em.dataset.em);if(editM){mt.textContent="Editar máquina";mn.value=editM.name;ms.value=editM.secao||"UFC";abrirDisp();mdel.hidden=false;md.showModal()}return}
@@ -1161,7 +1183,7 @@ banco.onclick=e=>{
  if(eok){const c=CAT.find(x=>String(x.id)===String(eok.dataset.eok));const bx=eok.closest(".li");
   if(c&&bx){const g=k=>bx.querySelector('[data-g="'+k+'"]').value.trim();
    if(!g("n")){bx.querySelector('[data-g="n"]').focus();return}
-   c.nome=g("n");c.codigo=g("c");c.obs=g("o");saveCat(c);msg("Componente salvo.")}
+   c.nome=g("n");c.codigo=g("c");c.obs=g("o");if(c.type==="cf"){const vv=bx.querySelector('[data-g="v"]'),vu=bx.querySelector('[data-g="u"]');if(vv){c.vida=+vv.value>0?String(Math.floor(+vv.value)):"";c.un=vu?vu.value:"m"}}saveCat(c);msg("Componente salvo.")}
   editCat=null;bancoRender();return}
  const dc=e.target.closest("[data-dc]");
  if(dc){const c=CAT.find(x=>x.id===dc.dataset.dc);if(c)ask("Tem certeza que deseja remover "+c.nome+"?",()=>{if(DB)DB.doc("catalog/"+c.id).delete().catch(()=>{});CAT=CAT.filter(x=>x!==c);saveCat();bancoRender()})}
@@ -1923,22 +1945,63 @@ const _rPl=render;render=function(){_rPl();if(!pln.hidden)plnPage()};
 if(location.hash==="#pln")go("pln");
 
 // ===== Vida útil dos componentes mecânicos =====
-// Fica em cada componente da ficha: c.inst (data de instalação), c.vida (meses), c.trocas (datas anteriores)
+// Componente (na ficha): c.inst (data de instalação), c.instH (horímetro na instalação), c.vida, c.un ("m" meses | "h" horas),
+//   c.trocas (datas anteriores), c.aviso (chave da última ação automática criada)
+// Catálogo (Banco de dados > Componentes de Manutenção): vida e un padrão
+// Máquina: m.hor = [{data, h}] leituras do horímetro
 const addMeses=(d,n)=>{const t=new Date(d+"T12:00:00");if(isNaN(t)||!(+n>0))return "";const dia=t.getDate();t.setDate(1);t.setMonth(t.getMonth()+Math.round(+n));const ult=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(dia,ult));return t.toISOString().slice(0,10)};
-const vuPrev=c=>(c&&c.inst&&+c.vida>0)?addMeses(c.inst,c.vida):"";
-const vuSt=c=>{const p=vuPrev(c);return !p?"semdata":(p<hoje?"atrasada":(p<=addDias(hoje,30)?"atencao":"ok"))};
-const VUL={ok:"Em dia",atencao:"Trocar em até 30 dias",atrasada:"Vida útil vencida",semdata:"Vida útil não definida"};
+const nH=n=>Math.round(n).toLocaleString("pt-BR")+" h";
+const diasEntre=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+const vuCat=c=>c&&c.cid?CAT.find(x=>String(x.id)===String(c.cid)):null;
+const vuVida=c=>{if(+c.vida>0)return +c.vida;const k=vuCat(c);return k&&+k.vida>0?+k.vida:0};
+const vuUn=c=>{if(+c.vida>0)return c.un||"m";const k=vuCat(c);return k&&+k.vida>0?(k.un||"m"):(c.un||"m")};
+const unTxt=(u,n)=>u==="h"?"h":(+n===1?"mês":"meses");
+function horUlt(m){const a=((m&&m.hor)||[]).filter(r=>r.data&&r.h!==""&&r.h!=null).slice().sort((x,y)=>String(x.data).localeCompare(String(y.data)));return a.length?a[a.length-1]:null}
+function horRitmo(m){ // horas por dia, pelas duas últimas leituras em datas diferentes
+ const a=((m&&m.hor)||[]).filter(r=>r.data&&r.h!==""&&r.h!=null).slice().sort((x,y)=>String(x.data).localeCompare(String(y.data)));
+ if(a.length<2)return 0;const u=a[a.length-1];
+ for(let i=a.length-2;i>=0;i--){const d=diasEntre(a[i].data,u.data);if(d>0){const r=(gnum(u.h)-gnum(a[i].h))/d;return r>0?r:0}}
+ return 0;
+}
+function vuInfo(c,m){
+ const vida=vuVida(c),un=vuUn(c),o={vida:vida,un:un,prev:"",usado:null,resta:null,k:"semdata",nota:""};
+ if(!vida){o.nota="Vida útil não definida";return o}
+ if(!c.inst){o.nota="Informe a data de instalação";return o}
+ if(un==="m"){o.prev=addMeses(c.inst,vida);o.k=o.prev<hoje?"atrasada":(o.prev<=addDias(hoje,30)?"atencao":"ok");return o}
+ const u=horUlt(m);
+ if(!u){o.nota="Lance o horímetro da máquina";return o}
+ if(c.instH===""||c.instH==null){o.nota="Informe o horímetro na instalação";return o}
+ o.usado=Math.max(0,gnum(u.h)-gnum(c.instH));o.resta=vida-o.usado;
+ const r=horRitmo(m);if(r>0)o.prev=o.resta<=0?u.data:addDias(u.data,Math.ceil(o.resta/r));
+ o.k=o.resta<=0?"atrasada":((o.prev&&o.prev<=addDias(hoje,30))||o.resta<=vida*0.1?"atencao":"ok");
+ return o;
+}
+const VUL={ok:"Em dia",atencao:"Trocar em breve",atrasada:"Vida útil vencida",semdata:"Sem previsão"};
+const vuTag=k=>{const c=LCOR[k];return `<span class="ltag st" style="--k:var(--${c[0]});--kb:${c[1]}">${VUL[k]}</span>`};
+function vuLinhas(o){
+ const L=[];
+ if(o.nota)L.push(o.nota);
+ if(o.un==="h"&&o.usado!=null)L.push(`Usado: <b>${nH(o.usado)}</b> de ${nH(o.vida)}`+(o.resta>0?` · restam ${nH(o.resta)}`:""));
+ if(o.prev)L.push((o.un==="h"?"Troca estimada: ":"Troca prevista: ")+`<b>${fmt(o.prev)}</b>`);
+ else if(o.un==="h"&&o.usado!=null)L.push("Sem data estimada: lance mais uma leitura do horímetro");
+ return L.map(t=>`<span class="vp">${t}</span>`).join("");
+}
+// campos de vida útil padrão no Banco de dados
+function vuCatCampos(vida,un,aV,aU){
+ return `<div class="vcat"><input type="number" min="0" step="1" ${aV} value="${esc(vida||"")}" placeholder="Vida útil padrão (opcional)"><select ${aU}><option value="m"${un!=="h"?" selected":""}>meses</option><option value="h"${un==="h"?" selected":""}>horas de máquina</option></select></div>`;
+}
+// ---- na ficha do dispositivo ----
 function vuHtml(c,j){
- const k=vuSt(c),cor=LCOR[k],p=vuPrev(c);
- const tag=`<span class="ltag st" style="--k:var(--${cor[0]});--kb:${cor[1]}">${VUL[k]}</span>`;
- const info=p?`<span class="vp">Troca prevista: <b>${fmt(p)}</b></span>`:"";
+ const m=editD&&editD.m,o=vuInfo(c,m),k=vuCat(c),own=+c.vida>0;
  const hist=(c.trocas||[]).length?`<span class="vp">${c.trocas.length} troca(s) anterior(es)</span>`:"";
- if(!canW)return `<div class="vu">${tag}${c.inst?`<span class="vp">Instalado em ${fmt(c.inst)}</span>`:""}${+c.vida>0?`<span class="vp">Vida útil: ${esc(c.vida)} ${+c.vida===1?"mês":"meses"}</span>`:""}${info}${hist}</div>`;
- return `<div class="vu">${tag}
+ if(!canW)return `<div class="vu">${vuTag(o.k)}${c.inst?`<span class="vp">Instalado em ${fmt(c.inst)}${o.un==="h"&&c.instH!==""&&c.instH!=null?" com "+nH(gnum(c.instH)):""}</span>`:""}${o.vida?`<span class="vp">Vida útil: ${o.vida} ${unTxt(o.un,o.vida)}</span>`:""}${vuLinhas(o)}${hist}</div>`;
+ return `<div class="vu">${vuTag(o.k)}
 <label>Instalado em<input type="date" data-vi="${j}" value="${esc(c.inst||"")}"></label>
-<label>Vida útil (meses)<input type="number" min="0" step="1" inputmode="numeric" data-vv="${j}" value="${esc(c.vida||"")}" placeholder="Ex.: 12"></label>
-${info}${hist}
-${c.inst&&+c.vida>0?`<button type="button" class="btn g vt" data-vt="${j}">Registrar troca hoje</button>`:""}</div>`;
+<label>Vida útil<span class="vrow"><input type="number" min="0" step="1" inputmode="numeric" data-vv="${j}" value="${own?esc(c.vida):""}" placeholder="${k&&+k.vida>0?esc(k.vida):"Ex.: 12"}"><select data-vn="${j}"><option value="m"${o.un!=="h"?" selected":""}>meses</option><option value="h"${o.un==="h"?" selected":""}>horas</option></select></span></label>
+${o.un==="h"?`<label>Horímetro na instalação (h)<input type="number" min="0" step="1" inputmode="numeric" data-vh="${j}" value="${esc(c.instH==null?"":c.instH)}" placeholder="Ex.: 12500"></label>`:""}
+${!own&&k&&+k.vida>0?'<span class="vp">Usando a vida útil do Banco de dados</span>':""}
+${vuLinhas(o)}${hist}
+${c.inst&&o.vida?`<button type="button" class="btn g vt" data-vt="${j}">Registrar troca hoje</button>`:""}</div>`;
 }
 const _listRenderVu=listRender;
 listRender=function(id){
@@ -1947,29 +2010,114 @@ listRender=function(id){
  const el=document.getElementById("mec");if(!el)return;
  el.querySelectorAll(".mcard").forEach((card,j)=>{const c=mw[j];if(!c)return;const ds=card.querySelector(".ds");if(ds)ds.insertAdjacentHTML("beforeend",vuHtml(c,j))});
 };
-// ao adicionar um componente já usado em outro dispositivo, reaproveita a vida útil definida lá
-const _addMecVu=addMec;
-addMec=function(){
- const n0=mw.length;_addMecVu();
- if(mw.length>n0){const c=mw[mw.length-1];
-  if(!c.vida){const o=S.machines.flatMap(m=>(m.devices||[]).flatMap(d=>d.mecs||[])).find(x=>String(x.cid)===String(c.cid)&&+x.vida>0);
-   if(o){c.vida=o.vida;listRender("mec");cSave()}}}
-};
+function vuTroca(c){ // registra a troca hoje e fecha a ação automática ligada a ela
+ const m=editD.m;c.trocas=(c.trocas||[]).concat(c.inst?[c.inst]:[]);c.inst=hoje;
+ const u=horUlt(m);c.instH=u?String(gnum(u.h)):"";
+ let mudou=false;pw.forEach(p=>{if(p.vu&&!p.done&&String(p.vu).split("|")[0]===String(c.cid||c.n)){p.done=true;mudou=true}});
+ cSave();if(mudou){pendRender();pSave()}
+ return u;
+}
 itens.addEventListener("change",e=>{
- const t=e.target,i=t.dataset.vi!==undefined?+t.dataset.vi:(t.dataset.vv!==undefined?+t.dataset.vv:-1);
+ const t=e.target,ds=t.dataset;let i=-1;
+ ["vi","vv","vn","vh"].forEach(k=>{if(ds[k]!==undefined)i=+ds[k]});
  if(i<0||!mw[i]||!canW)return;
- if(t.dataset.vi!==undefined)mw[i].inst=t.value;
- else mw[i].vida=String(Math.max(0,Math.floor(+t.value)||0)||"");
- cSave();
- setTimeout(()=>listRender("mec"),0);
+ const c=mw[i];
+ if(ds.vi!==undefined){c.inst=t.value;if(vuUn(c)==="h"&&(c.instH===""||c.instH==null)){const u=horUlt(editD.m);if(u)c.instH=String(gnum(u.h))}}
+ if(ds.vv!==undefined)c.vida=String(Math.max(0,Math.floor(+t.value)||0)||"");
+ if(ds.vn!==undefined){c.un=t.value;if(!(+c.vida>0)){const k=vuCat(c);if(k&&+k.vida>0&&(k.un||"m")!==t.value)msg("Informe a vida útil em "+(t.value==="h"?"horas":"meses")+" para este componente.")}}
+ if(ds.vh!==undefined)c.instH=t.value===""?"":String(Math.max(0,+t.value||0));
+ cSave();setTimeout(()=>listRender("mec"),0);
 });
 itens.addEventListener("click",e=>{
  const b=e.target.closest("[data-vt]");if(!b||!canW)return;
  const c=mw[+b.dataset.vt];if(!c)return;
  if(c.inst===hoje){msg("A troca de hoje já está registrada.");return}
- c.trocas=(c.trocas||[]).concat(c.inst?[c.inst]:[]);c.inst=hoje;
- cSave();listRender("mec");msg("Troca registrada. Nova previsão: "+fmt(vuPrev(c))+".");
+ const u=vuTroca(c);listRender("mec");
+ msg(vuUn(c)==="h"?(u?"Troca registrada com o horímetro de "+fmt(u.data)+" ("+nH(gnum(u.h))+"). Ajuste se precisar.":"Troca registrada. Lance o horímetro da máquina para acompanhar as horas."):"Troca registrada.");
 });
+// marcar como feita uma ação automática de troca = registrar a troca
+itens.addEventListener("change",e=>{
+ const k=e.target.dataset.pk;if(k===undefined||!e.target.checked||!canW)return;
+ const p=pw[+k];if(!p||!p.vu)return;
+ const c=mw.find(x=>String(x.cid||x.n)===String(p.vu).split("|")[0]);
+ if(c&&c.inst!==hoje){vuTroca(c);listRender("mec");msg("Troca de "+c.n+" registrada hoje.")}
+});
+// ---- ação programada automática quando a vida útil vence ----
+const vuArr0=S.machines;let vuT=null;
+function vuCheck(){
+ if(!DB||!canW||S.machines===vuArr0)return; // só depois que os dados do banco chegaram e com login
+ const mud=new Set();let n=0;
+ S.machines.forEach(m=>(m.devices||[]).forEach(d=>{
+  if(dd.open&&editD&&editD.m===m&&editD.m.devices[editD.i]===d)return;
+  (d.mecs||[]).forEach(c=>{
+   const o=vuInfo(c,m);if(o.k!=="atrasada")return;
+   const key=String(c.cid||c.n)+"|"+(c.inst||"")+"|"+(c.instH||"");
+   if(c.aviso===key)return;
+   c.aviso=key;d.pend=d.pend||[];
+   d.pend.push({t:"Trocar "+c.n+" (vida útil vencida)",done:false,vu:key});
+   if(d.status==="ok"){d.status="atencao";d.auto=true}
+   mud.add(m);n++;
+  })}));
+ if(!n)return;
+ mud.forEach(m=>save(m));
+ msg(n+" ação(ões) programada(s) criada(s) para componentes com vida útil vencida.");
+ render();
+}
+// ---- página Cronograma de Trocas ----
+let trSit="";
+const TRKPI=[["todos","Componentes","ac","#e4eef8"],["atrasada","Vencidos","er","var(--erb)"],["atencao","Trocar em breve","wa","var(--wab)"],["semdata","Sem previsão","mu","var(--bg)"]];
+function trTodos(){
+ const out=[];
+ S.machines.forEach(m=>(m.devices||[]).forEach((d,i)=>(d.mecs||[]).forEach((c,j)=>out.push({m:m,i:i,j:j,c:c,d:d,o:vuInfo(c,m)}))));
+ return out;
+}
+function trPage(){
+ if(!document.getElementById("trtab"))return;
+ const sc=trs.value,q=(trq.value||"").trim().toLowerCase();
+ // horímetro
+ const ms=S.machines.filter(m=>!sc||m.secao===sc).sort((a,b)=>String(a.name).localeCompare(String(b.name),"pt",{numeric:true}));
+ trhor.innerHTML='<thead><tr><th>Máquina</th><th>Seção</th><th>Última leitura</th><th>Data</th><th>Média por dia</th>'+(canW?'<th>Nova leitura (h)</th>':"")+'</tr></thead><tbody>'
+  +(ms.length?ms.map(m=>{const u=horUlt(m),r=horRitmo(m);
+   return `<tr><td>${esc(m.name)}</td><td>${esc(m.secao||"—")}</td><td>${u?nH(gnum(u.h)):"—"}</td><td>${u?fmt(u.data):"—"}</td><td>${r?r.toLocaleString("pt-BR",{maximumFractionDigits:1})+" h":"—"}</td>`
+   +(canW?`<td><span class="hrow"><input type="number" min="0" step="1" inputmode="numeric" data-hm="${esc(String(m.id))}" placeholder="${u?esc(String(Math.round(gnum(u.h)))):"Ex.: 12500"}"><button type="button" class="btn g" data-hb="${esc(String(m.id))}">Lançar hoje</button></span></td>`:"")+`</tr>`}).join("")
+  :'<tr><td colspan="6" style="text-align:center;color:var(--mu)">Nenhuma máquina.</td></tr>')+'</tbody>';
+ // componentes
+ const T=trTodos().filter(r=>!sc||r.m.secao===sc);
+ const cnt=k=>k==="todos"?T.length:T.filter(r=>r.o.k===k).length;
+ trkpi.innerHTML=TRKPI.map(([k,t,cor,bg])=>`<button type="button" class="kc" data-tk="${k}" aria-pressed="${(k==="todos"?"":k)===trSit}" style="--k:var(--${cor});--kb:${bg}"><span class="t"><span>${t}</span><b>${cnt(k)}</b></span></button>`).join("");
+ const ORDT={atrasada:0,atencao:1,ok:2,semdata:3};
+ const L=T.filter(r=>(!trSit||r.o.k===trSit)&&(!q||[r.m.name,r.d.n,r.c.n].some(v=>String(v||"").toLowerCase().includes(q))))
+  .sort((a,b)=>ORDT[a.o.k]-ORDT[b.o.k]||String(a.o.prev||"9999").localeCompare(String(b.o.prev||"9999"))||String(a.m.name).localeCompare(String(b.m.name),"pt",{numeric:true}));
+ trinfo.textContent=L.length+" componente(s) listado(s) de "+T.length+"."+(canW?" Toque numa linha para abrir a ficha do dispositivo.":"");
+ trtab.innerHTML='<thead><tr><th>Máquina</th><th>Dispositivo</th><th>Componente</th><th>Vida útil</th><th>Instalado em</th><th>Uso</th><th>Troca prevista</th><th>Situação</th></tr></thead><tbody>'
+  +(L.length?L.map(r=>{const o=r.o;
+   const uso=o.un==="h"?(o.usado!=null?nH(o.usado):"—"):(r.c.inst?Math.max(0,Math.floor(diasEntre(r.c.inst,hoje)/30.4))+" "+unTxt("m",Math.floor(diasEntre(r.c.inst,hoje)/30.4)):"—");
+   return `<tr data-tm="${esc(String(r.m.id))}" data-ti="${r.i}"><td>${esc(r.m.name)}</td><td>${esc(r.d.n||"—")}</td><td>${esc(r.c.n||"—")}</td><td>${o.vida?o.vida.toLocaleString("pt-BR")+" "+unTxt(o.un,o.vida):"—"}</td><td>${r.c.inst?fmt(r.c.inst):"—"}</td><td>${uso}</td><td>${o.prev?fmt(o.prev):"—"}</td><td>${vuTag(o.k)}${o.nota&&o.k==="semdata"?`<br><small style="color:var(--mu)">${esc(o.nota)}</small>`:""}</td></tr>`}).join("")
+  :'<tr><td colspan="8" style="text-align:center;color:var(--mu)">Nenhum componente encontrado.</td></tr>')+'</tbody>';
+}
+trkpi.onclick=e=>{const b=e.target.closest("[data-tk]");if(!b)return;const k=b.dataset.tk==="todos"?"":b.dataset.tk;trSit=trSit===k?"":k;trPage()};
+trq.oninput=trPage;trs.onchange=trPage;
+trhor.onclick=e=>{
+ const b=e.target.closest("[data-hb]");if(!b||!canW)return;
+ const m=S.machines.find(x=>String(x.id)===b.dataset.hb);const inp=trhor.querySelector('[data-hm="'+b.dataset.hb+'"]');
+ if(!m||!inp)return;
+ const v=String(inp.value||"").trim();if(v===""||!(+v>=0)){msg("Digite a leitura do horímetro em horas.",1);inp.focus();return}
+ const u=horUlt(m);
+ const grava=()=>{m.hor=(m.hor||[]).filter(r=>r.data!==hoje);m.hor.push({data:hoje,h:String(Math.round(+v))});
+  if(m.hor.length>60)m.hor=m.hor.slice(-60);save(m);trPage();render();msg("Horímetro de "+m.name+" lançado: "+nH(+v)+".")};
+ if(u&&+v<gnum(u.h)){const t0=cfy.textContent;cfy.textContent="Gravar mesmo assim";cfd.addEventListener("close",()=>{cfy.textContent=t0},{once:true});ask("A leitura ("+nH(+v)+") é menor que a anterior ("+nH(gnum(u.h))+" em "+fmt(u.data)+"). Se o horímetro foi trocado ou zerado, as horas de uso dos componentes vão ficar erradas. Gravar mesmo assim?",grava)}
+ else grava();
+};
+trhor.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.hm!==undefined){e.preventDefault();const b=trhor.querySelector('[data-hb="'+e.target.dataset.hm+'"]');if(b)b.click()}});
+trtab.onclick=e=>{
+ const tr=e.target.closest("[data-tm]");if(!tr)return;
+ const m=S.machines.find(x=>String(x.id)===tr.dataset.tm);if(!m)return;
+ abrirFicha(m,+tr.dataset.ti);
+ const el=document.getElementById("mec");if(el){const dt=el.closest("details");if(dt)dt.open=true;setTimeout(()=>el.scrollIntoView({block:"nearest"}),60)}
+};
+const _rTr=render;render=function(){_rTr();if(!trc.hidden)trPage();clearTimeout(vuT);vuT=setTimeout(vuCheck,800)};
+dd.addEventListener("close",()=>{if(!trc.hidden)trPage();clearTimeout(vuT);vuT=setTimeout(vuCheck,800)});
+if(location.hash==="#trc")go("trc");
 
 </script>
 </body>
