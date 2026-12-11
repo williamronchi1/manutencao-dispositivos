@@ -219,6 +219,11 @@ label.mth.vz:hover{color:var(--ac);border-color:var(--ac)}
 #fotod .facts[hidden]{display:none}
 #fotod .fbt{border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13.5px}
 #fotod #fotoexc{border-color:#f19a93;color:#ffd4d0}
+.didav{margin-top:6px;padding:7px 10px;border-radius:8px;background:var(--erb);color:var(--er);font-size:12.5px;line-height:1.4}
+input.dup{border-color:var(--er)!important;outline-color:var(--er)}
+.dupbox{margin:0 0 16px;padding:12px 14px;border:1px solid var(--er);border-left-width:5px;border-radius:10px;background:var(--sf);font-size:13.5px}
+.dupbox>b{display:block;color:var(--er);margin-bottom:6px}
+.dupbox>div{margin-top:4px}
 .kpi .kc[aria-pressed="true"]{outline:2px solid var(--k);outline-offset:-2px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:10px;overflow:hidden;min-width:660px}
 .cal .hd{background:var(--bg);text-align:center;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);padding:8px 2px}
@@ -2143,6 +2148,54 @@ itens.addEventListener("click",e=>{if(e.target.closest("#hlc"))horLancar()});
 itens.addEventListener("keydown",e=>{if(e.target.id==="hnv"&&e.key==="Enter"){e.preventDefault();horLancar()}});
 const _rVu=render;render=function(){_rVu();clearTimeout(vuT);vuT=setTimeout(vuCheck,800)};
 dd.addEventListener("close",()=>{clearTimeout(vuT);vuT=setTimeout(vuCheck,800)});
+
+// ===== Aviso de ID do Dispositivo repetido =====
+const idNorm=v=>String(v||"").trim().replace(/\s+/g," ").toUpperCase();
+const idVazio=v=>{const n=idNorm(v);return !n||n==="—"||n==="-"};
+function idDonos(id,ignorar){ // outros dispositivos com o mesmo ID
+ const n=idNorm(id);if(idVazio(id))return [];
+ const out=[];
+ S.machines.forEach(m=>(m.devices||[]).forEach((d,i)=>{if(ignorar&&ignorar.m===m&&ignorar.i===i)return;if(idNorm(d.did)===n)out.push(m.name+" · "+d.n)}));
+ return out;
+}
+function idDuplicados(){
+ const mp=new Map();
+ S.machines.forEach(m=>(m.devices||[]).forEach(d=>{if(idVazio(d.did))return;const n=idNorm(d.did);if(!mp.has(n))mp.set(n,{id:String(d.did).trim(),onde:[]});mp.get(n).onde.push(m.name+" · "+d.n)}));
+ return [...mp.values()].filter(x=>x.onde.length>1);
+}
+// aviso embaixo do campo, enquanto digita
+did.insertAdjacentHTML("afterend",'<div id="didav" class="didav" hidden></div>');
+function idAviso(){
+ const L=editD?idDonos(did.value,editD):[];
+ didav.hidden=!L.length;
+ didav.innerHTML=L.length?`<b>ID repetido.</b> Já usado em: ${L.map(esc).join("; ")}`:"";
+ did.classList.toggle("dup",!!L.length);
+}
+did.addEventListener("input",idAviso);
+const _abrirFichaId=abrirFicha;
+abrirFicha=function(m,i){_abrirFichaId(m,i);idAviso()};
+// confirmação ao salvar
+let idForcar=false;
+const _dfSubmitId=df.onsubmit;
+df.onsubmit=function(e){
+ const L=editD?idDonos(did.value,editD):[];
+ if(L.length&&!idForcar&&canW){
+  e.preventDefault();
+  const t0=cfy.textContent;cfy.textContent="Salvar mesmo assim";cfd.addEventListener("close",()=>{cfy.textContent=t0},{once:true});
+  ask("O ID "+did.value.trim()+" já é usado em: "+L.join("; ")+". Salvar mesmo assim?",()=>{idForcar=true;try{df.requestSubmit()}finally{idForcar=false}});
+  return false;
+ }
+ return _dfSubmitId.call(this,e);
+};
+// aviso no Dashboard quando já existem IDs repetidos no banco
+kpi.insertAdjacentHTML("beforebegin",'<div id="dupbox" class="dupbox" hidden></div>');
+function dupRender(){
+ const D=idDuplicados();
+ dupbox.hidden=!D.length;
+ dupbox.innerHTML=D.length?`<b>${D.length===1?"1 ID de dispositivo repetido":D.length+" IDs de dispositivo repetidos"}</b>`+D.map(x=>`<div><span class="ltag st" style="--k:var(--er);--kb:var(--erb)">${esc(x.id)}</span> ${x.onde.map(esc).join("; ")}</div>`).join(""):"";
+}
+const _rDup=render;render=function(){_rDup();dupRender()};
+dupRender();
 
 </script>
 </body>
