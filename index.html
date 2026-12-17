@@ -221,6 +221,8 @@ label.mth.vz:hover{color:var(--ac);border-color:var(--ac)}
 #fotod .facts[hidden]{display:none}
 #fotod .fbt{border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13.5px}
 #fotod #fotoexc{border-color:#f19a93;color:#ffd4d0}
+#grid .d .did{display:block;font-size:12px;font-weight:600;color:var(--tx);opacity:.85;margin:1px 0 2px}
+#grid .d .did.rep{color:var(--er);opacity:1}
 .didav{margin-top:6px;padding:7px 10px;border-radius:8px;background:var(--erb);color:var(--er);font-size:12.5px;line-height:1.4}
 input.dup{border-color:var(--er)!important;outline-color:var(--er)}
 .dupbox{margin:0 0 16px;padding:12px 14px;border:1px solid var(--er);border-left-width:5px;border-radius:10px;background:var(--sf);font-size:13.5px}
@@ -730,7 +732,7 @@ function render(){
  const cards=[["todos","Dispositivos",all.length],["ok","Em dia",c("ok")],["atrasada","Atrasados",c("atrasada")],["manutencao","Em manutenção",c("manutencao")],["atencao","Atenção",c("atencao")]];
  sum.innerHTML=cards.map(([k,l,n])=>`<button aria-pressed="${filtro===k}" data-f="${k}"><b>${n}</b><span>${l}</span></button>`).join("");
  const ms=S.machines.filter(m=>(m.name+" "+(m.secao||"")).toLowerCase().includes(busca)&&(!secao||m.secao===secao)&&(filtro==="todos"||dsec(m).some(d=>st(d)===filtro)));
- grid.innerHTML=ms.length?ms.map(m=>`<section class="m ${pior(m)}"><button class="mh" data-t="${m.id}" aria-expanded="${abre.has(String(m.id))}"><span><h2>${esc(m.name)}</h2><small>Seção ${esc(m.secao||"—")} · ${m.devices.length} dispositivo${m.devices.length===1?"":"s"}</small>${resumo(m)}</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div${abre.has(String(m.id))?"":" hidden"}>${GRUPOS.map((g,gi)=>!gdev(m,g).length?"":`<div class="gt">${g}</div><div class="dv">${gdev(m,g).map(i=>m.devices[i]).map((d,j)=>`<button class="d ${st(d)}" data-m="${m.id}" data-i="${m.devices.indexOf(d)}"><b>${esc(d.n)}</b><span>${LB[st(d)]}</span>${bdg(d)}<span class="dmeta">Próx.: ${fmt(d.next)}${(d.pend||[]).filter(p=>!p.done).length?" · Ações: "+(d.pend||[]).filter(p=>!p.done).length:""}</span>${d.obs?`<span class="dobs" title="${esc(d.obs)}">${esc(d.obs)}</span>`:""}</button>`).join("")}</div>`).join("")}</div></section>`).join(""):`<div class="empty">Nenhuma máquina encontrada.</div>`;
+ grid.innerHTML=ms.length?ms.map(m=>`<section class="m ${pior(m)}"><button class="mh" data-t="${m.id}" aria-expanded="${abre.has(String(m.id))}"><span><h2>${esc(m.name)}</h2><small>Seção ${esc(m.secao||"—")} · ${m.devices.length} dispositivo${m.devices.length===1?"":"s"}</small>${resumo(m)}</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div${abre.has(String(m.id))?"":" hidden"}>${GRUPOS.map((g,gi)=>!gdev(m,g).length?"":`<div class="gt">${g}</div><div class="dv">${gdev(m,g).map(i=>m.devices[i]).map((d,j)=>`<button class="d ${st(d)}" data-m="${m.id}" data-i="${m.devices.indexOf(d)}"><b>${esc(d.n)}</b>${typeof didHtml==="function"?didHtml(d):""}<span>${LB[st(d)]}</span>${bdg(d)}<span class="dmeta">Próx.: ${fmt(d.next)}${(d.pend||[]).filter(p=>!p.done).length?" · Ações: "+(d.pend||[]).filter(p=>!p.done).length:""}</span>${d.obs?`<span class="dobs" title="${esc(d.obs)}">${esc(d.obs)}</span>`:""}</button>`).join("")}</div>`).join("")}</div></section>`).join(""):`<div class="empty">Nenhuma máquina encontrada.</div>`;
 }
 sum.onclick=e=>{const b=e.target.closest("[data-f]");if(b){filtro=b.dataset.f;render()}};
 q.oninput=()=>{busca=q.value.toLowerCase();render()};
@@ -2211,6 +2213,12 @@ function dupRender(){
 }
 const _rDup=render;render=function(){_rDup();dupRender()};
 dupRender();
+// ID no card de cada dispositivo (vermelho quando repetido)
+function didHtml(d){
+ if(idVazio(d.did))return "";
+ const rep=idDonos(d.did).length>1;
+ return `<span class="did${rep?" rep":""}"${rep?' title="ID repetido em outro dispositivo"':""}>ID: ${esc(String(d.did).trim())}${rep?" (repetido)":""}</span>`;
+}
 
 // ===== Leitura do relatório: texto do PDF com linhas e colunas =====
 // O original juntava a página inteira numa linha só, então a lista de ações nunca era encontrada.
