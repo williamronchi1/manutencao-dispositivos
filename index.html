@@ -232,6 +232,12 @@ label.mth.vz:hover{color:var(--ac);border-color:var(--ac)}
 .solmail{display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:13px;color:var(--mu)}
 #solform .acts{display:flex;justify-content:flex-end;margin-top:8px}
 .ro #solform .btn{display:inline-flex}
+.solpos{margin:10px 0 0;padding:10px 12px;border:1px solid var(--ok);border-radius:10px;background:var(--okb);font-size:13px}
+.solpa{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.solpa .btn{padding:6px 11px;font-size:12.5px}
+.ro #solform .solpa .btn{display:inline-flex}
+.solpos.falha{border-color:var(--er);background:var(--erb)}
+.solg textarea{margin:0;display:block}
 .solh2{font-size:16px;margin:22px 0 10px}
 #solkpi{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
 .solc{background:var(--sf);border:1px solid var(--bd);border-left:5px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:10px}
@@ -504,6 +510,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <nav id="nav">
 <div class="grp">Principal</div>
 <button data-v="dash" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
+<button data-v="painel" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5 12 12.4l8.7-4.9M12 21.4V12.4"/></svg>Máquinas</button>
 <button data-grp="acp" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15.5V12M12 15.5V7.5M17 15.5v-5.5"/></svg>Acompanhamento<svg class="chv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 <div class="sub" id="subacp" hidden>
 <button data-v="acomp">Indicadores</button>
@@ -516,9 +523,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <button data-v="lub">Cronograma de Lubrificação</button>
 </div>
 <button data-v="sol" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4"/></svg>Solicitação de Zeramento<span class="nbg" hidden></span></button>
-<button data-v="painel" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5 12 12.4l8.7-4.9M12 21.4V12.4"/></svg>Máquinas</button>
-<button data-v="conf" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.5 13H3.3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 6.2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 2.3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.3 1z"/></svg>Configurações</button>
 <button data-v="ajuda" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.1-2.4 3.6"/><path d="M12 17h.01"/></svg>Ajuda</button>
+<button data-v="conf" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.5 13H3.3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 6.2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 2.3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.3 1z"/></svg>Configurações</button>
 <div class="sep"></div>
 <div class="grp">Seções</div>
 <button class="secb" data-sec="UFA" aria-pressed="false"><span class="pt">UFA</span>Usinagem de Fundidos A</button>
@@ -2365,6 +2371,7 @@ function solForm(){
 <div class="fld wide"><label for="soT">O que aconteceu?</label><textarea id="soT" rows="3" maxlength="1500" placeholder="Ex.: colisão na troca de peça; a cota X está variando 0,05 mm entre peças"></textarea></div>
 </div>
 <label class="solmail"><input type="checkbox" id="soE" checked> Abrir o e-mail no Outlook para avisar ${esc(SOL_EMAIL)}</label>
+<div id="solpos" class="solpos" hidden></div>
 <div class="acts"><button type="button" class="btn" id="soS">Enviar solicitação</button></div>`;
  try{const n=localStorage.getItem("sol-nome");if(n)soN.value=n}catch(e){}
 }
@@ -2390,14 +2397,30 @@ ${canW?`<div class="sola">${x.status==="aberta"?`<button type="button" class="bt
 </div>`}).join(""):'<div class="lempty">Nenhuma solicitação aqui.</div>';
  solBadge();
 }
-function solMail(x){
+function solTexto(x){
  const assunto="Solicitação de Zeramento"+(x.urg==="urgente"?" (URGENTE)":"")+" - "+x.maqNome+" - "+x.dispNome;
  const corpo=["Solicitação de Zeramento de dispositivo","",
   "Máquina: "+x.maqNome+(x.secao?" (Seção "+x.secao+")":""),"Dispositivo: "+x.dispNome+(x.did?" - ID "+x.did:""),
   "Motivo: "+x.motivo,"Urgência: "+(x.urg==="urgente"?"URGENTE - máquina parada":"Normal"),"",
   "O que aconteceu:",x.desc||"-","","Pedido por: "+x.nome+(x.funcao?" ("+x.funcao+")":""),"Data: "+solData(x.data),"",
   "Acompanhe no app: "+location.href.split("#")[0]+"#sol"].join("\r\n");
- location.href="mailto:"+SOL_EMAIL+"?subject="+encodeURIComponent(assunto)+"&body="+encodeURIComponent(corpo);
+ return {assunto,corpo};
+}
+function solMail(x){ // Outlook do computador (programa de e-mail padrão)
+ const t=solTexto(x);
+ const a=document.createElement("a");a.href="mailto:"+SOL_EMAIL+"?subject="+encodeURIComponent(t.assunto)+"&body="+encodeURIComponent(t.corpo);
+ a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
+}
+function solWeb(x){ // Outlook na web (Microsoft 365), não depende do programa instalado
+ const t=solTexto(x);
+ window.open("https://outlook.office.com/mail/deeplink/compose?to="+encodeURIComponent(SOL_EMAIL)+"&subject="+encodeURIComponent(t.assunto)+"&body="+encodeURIComponent(t.corpo),"_blank","noopener");
+}
+let solUlt=null,solUltOk=true;
+function solPos(){
+ const el=document.getElementById("solpos");if(!el)return;
+ el.hidden=!solUlt;if(!solUlt)return;
+ el.classList.toggle("falha",!solUltOk);
+ el.innerHTML=`${solUltOk?"<b>Solicitação registrada no app.</b> Se o e-mail não abriu, avise por um destes caminhos:":"<b>A solicitação não ficou registrada no app.</b> Avise por e-mail por um destes caminhos:"}<div class="solpa"><button type="button" class="btn g" data-mw>Abrir no Outlook Web</button><button type="button" class="btn g" data-mo>Abrir no Outlook do computador</button><button type="button" class="btn g" data-mc>Copiar o texto</button><button type="button" class="btn g" data-mx aria-label="Fechar aviso">Fechar</button></div>`;
 }
 async function solEnviar(){
  if(solEnviando)return;
@@ -2413,6 +2436,7 @@ async function solEnviar(){
   maq:String(m.id),maqNome:m.name,secao:m.secao||"",disp:+di,dispNome:d.n,did:idVazio(d.did)?"":String(d.did).trim(),
   motivo:mo,urg:soU.value,nome:nome,funcao:soF.value,desc:desc};
  solEnviando=true;soS.disabled=true;soS.textContent="Enviando...";
+ if(soE.checked)solMail(x);
  let ok=true;
  try{
   if(SB&&DB){const {error}=await SB.from("docs").insert({col:"solicitacoes",id:x.id,data:x});if(error)throw error}
@@ -2420,7 +2444,7 @@ async function solEnviar(){
  }catch(err){ok=false;msg("Não foi possível registrar no app: "+((err&&(err.message||err.code))||"erro")+(soE.checked?". O e-mail vai abrir mesmo assim.":""),1)}
  try{localStorage.setItem("sol-nome",nome)}catch(e){}
  if(ok){msg("Solicitação enviada.");soT.value="";soMo.value="";soU.value="normal";if(!(SB&&DB))solPage()}
- if(soE.checked)solMail(x);
+ solUlt=x;solUltOk=ok;solPos();
  setTimeout(()=>{solEnviando=false;soS.disabled=false;soS.textContent="Enviar solicitação"},ok?4000:500);
 }
 async function solMuda(id,novo,nota){
@@ -2436,6 +2460,11 @@ async function solMuda(id,novo,nota){
 document.getElementById("sol").addEventListener("change",e=>{if(e.target.id==="soM"){soD.innerHTML=solDispOpts(soM.value)}});
 document.getElementById("sol").addEventListener("click",e=>{
  if(e.target.closest("#soS")){solEnviar();return}
+ if(e.target.closest("[data-mw]")){if(solUlt)solWeb(solUlt);return}
+ if(e.target.closest("[data-mo]")){if(solUlt)solMail(solUlt);return}
+ if(e.target.closest("[data-mc]")){if(!solUlt)return;const t=solTexto(solUlt),txt="Para: "+SOL_EMAIL+"\nAssunto: "+t.assunto+"\n\n"+t.corpo.replace(/\r/g,"");
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>msg("Texto copiado. Cole num e-mail para "+SOL_EMAIL+"."),()=>{window.prompt("Copie o texto:",txt)});return}
+ if(e.target.closest("[data-mx]")){solUlt=null;solPos();return}
  const f=e.target.closest("[data-sf]");if(f){solFiltro=f.dataset.sf;solPage();return}
  const a=e.target.closest("[data-sa]");
  if(a){const id=a.dataset.sid,nv=a.dataset.sa;
