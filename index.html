@@ -664,7 +664,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="f"><label for="ms">Seção</label><select id="ms"><option>UFA</option><option>UFB</option><option>UFC</option><option>UFD</option><option>UFE</option><option>UFF</option></select></div>
 
 <div class="f"><label>Dispositivos da máquina</label><div id="dlist"></div></div>
-<div class="f"><label for="nt">Novo dispositivo</label><div style="display:flex;gap:8px;align-items:center"><select id="nt" style="flex:1;min-width:0"><option>Tombador</option><option>Torre</option><option>Esquadro</option><option>Prende Peça</option></select><input type="number" id="nq" min="0" max="30" value="1" aria-label="Quantidade" style="width:84px;flex:none"><button type="button" class="btn g" id="nb" style="flex:none">Adicionar</button></div></div>
+<div class="f"><label for="nt">Novo dispositivo</label><div style="display:flex;gap:8px;align-items:center"><select id="nt" style="flex:1;min-width:0"><option>Tombador</option><option>Torre</option><option>Esquadro</option><option>Prende Peça</option></select><input type="number" id="nq" min="0" max="30" value="0" aria-label="Quantidade" style="width:84px;flex:none"><button type="button" class="btn g" id="nb" style="flex:none">Adicionar</button></div></div>
 <div class="row"><button type="button" class="btn g del" id="mdel" hidden>Excluir</button><button type="button" class="btn g" id="mc">Cancelar</button><button type="submit" class="btn">Salvar</button></div>
 </form></dialog>
 
@@ -1574,7 +1574,7 @@ function lembRender(){
 }
 function gof(d,i){return d.g||["Tombador","Torre","Esquadro"][i>>1]||"Tombador"}
 let wDel=new Set(),wAdd=[];
-function abrirDisp(){wDel=new Set();wAdd=[];nt.value="Tombador";nq.value="1";dlistRender()}
+function abrirDisp(){wDel=new Set();wAdd=[];nt.value="Tombador";nq.value="0";dlistRender()}
 function dlistRender(){
  const m=editM;if(!m)return;
  const ex=m.devices.map((d,i)=>`<span class="chip${wDel.has(i)?" off":""}" data-rm="${i}">${esc(d.n)} <b>\u00d7</b></span>`).join("");
