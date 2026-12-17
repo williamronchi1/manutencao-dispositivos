@@ -165,7 +165,7 @@ input[type=search],.f input,.f select{flex:1;min-width:0;padding:10px 12px;borde
 @media(max-width:620px){.lgx{grid-template-columns:1fr}}
 .calw{overflow-x:auto}
 .plw{padding:0 10px 10px}
-.plcfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.plcfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
 .pdfl{cursor:pointer;color:var(--ac)!important;font-weight:700;border:1px solid var(--ac)!important;background:var(--sf)!important}
 .plres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13px}
 #pltab tbody tr{cursor:pointer}
@@ -489,7 +489,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <button data-v="cron">Cronograma Manutenção Semanal</button>
 <button data-v="cron2">Cronograma Manutenção Anual</button>
 <button data-v="lub">Cronograma de Lubrificação</button>
-<button data-v="pln">Cronograma de Zeramento</button>
+<button data-v="pln">Cronograma de Alinhamento</button>
 </div>
 <button data-v="painel" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.5 12 12.4l8.7-4.9M12 21.4V12.4"/></svg>Máquinas</button>
 <button data-v="conf" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.5 13H3.3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 6.2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 2.3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.3 1z"/></svg>Configurações</button>
@@ -533,7 +533,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div id="sbox" class="fm adm" hidden style="margin:0 0 22px"><label for="sinp" style="font-size:13px;color:var(--mu)">Endereço do Cronograma Manutenção Semanal</label><input id="sinp" type="url" placeholder="https://..."><label for="sinp2" style="font-size:13px;color:var(--mu);margin-top:6px">Endereço do Cronograma Manutenção Anual</label><input id="sinp2" type="url" placeholder="https://..."><div class="row"><button type="button" class="btn g" id="scan">Cancelar</button><button type="button" class="btn" id="sok">Salvar link</button></div></div>
 </section>
 <main hidden>
-<p class="psub" style="margin-top:4px">Cada máquina tem sua própria quantidade de Tombadores, Torres e Esquadros. Toque em um dispositivo para ver ou atualizar a manutenção.</p>
+<p class="psub" style="margin-top:4px">Cada máquina tem sua própria quantidade de Tombadores, Torres, Esquadros e Prende Peças. Toque em um dispositivo para ver ou atualizar a manutenção.</p>
 <div class="sum" id="sum"></div>
 <div class="bar">
 <input type="search" id="q" placeholder="Buscar máquina" aria-label="Buscar">
@@ -549,7 +549,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="tw"><table id="mtab"></table></div>
 </section>
 <section id="pln" class="wrap" hidden>
-<p class="psub" style="margin-top:4px">Zeramento de cada dispositivo: último registro, tolerância e próxima data. Toque numa linha para registrar ou ver o histórico.</p>
+<p class="psub" style="margin-top:4px">Alinhamento de cada dispositivo: último registro, periodicidade e próxima data. Toque numa linha para registrar ou ver o histórico.</p>
 <div class="kpi" id="plkpi"></div>
 <div class="bar">
 <input type="search" id="plq" placeholder="Buscar máquina ou dispositivo" aria-label="Buscar">
@@ -646,7 +646,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </dialog>
 <dialog id="dd"><form method="dialog" id="df">
 <h3 id="dt" style="margin:0 0 12px"></h3>
-<div class="f"><label for="dtp">Tipo de Dispositivo</label><div style="display:flex;gap:8px"><select id="dtp" style="flex:1;min-width:0"><option>Tombador</option><option>Esquadro</option><option>Torre</option></select><input id="dpal" type="number" min="0" max="999" placeholder="Pallet" aria-label="Número do pallet" style="width:108px;flex:none"></div></div>
+<div class="f"><label for="dtp">Tipo de Dispositivo</label><div style="display:flex;gap:8px"><select id="dtp" style="flex:1;min-width:0"><option>Tombador</option><option>Esquadro</option><option>Torre</option><option>Prende Peça</option></select><input id="dpal" type="number" min="0" max="999" placeholder="Pallet" aria-label="Número do pallet" style="width:108px;flex:none"></div></div>
 <div class="f"><label for="ds">Situação</label><select id="ds"><option value="ok">Em dia</option><option value="atencao">Atenção</option><option value="manutencao">Em manutenção</option></select></div>
 <div class="f"><label for="dfd">F do Dispositivo</label><input id="dfd" placeholder="—"></div>
 <div class="f"><label for="dpat">Patrimônio da Máquina</label><input id="dpat" placeholder="—"></div>
@@ -664,7 +664,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="f"><label for="ms">Seção</label><select id="ms"><option>UFA</option><option>UFB</option><option>UFC</option><option>UFD</option><option>UFE</option><option>UFF</option></select></div>
 
 <div class="f"><label>Dispositivos da máquina</label><div id="dlist"></div></div>
-<div class="f"><label for="nt">Novo dispositivo</label><div style="display:flex;gap:8px;align-items:center"><select id="nt" style="flex:1;min-width:0"><option>Tombador</option><option>Torre</option><option>Esquadro</option></select><input type="number" id="nq" min="0" max="30" value="1" aria-label="Quantidade" style="width:84px;flex:none"><button type="button" class="btn g" id="nb" style="flex:none">Adicionar</button></div></div>
+<div class="f"><label for="nt">Novo dispositivo</label><div style="display:flex;gap:8px;align-items:center"><select id="nt" style="flex:1;min-width:0"><option>Tombador</option><option>Torre</option><option>Esquadro</option><option>Prende Peça</option></select><input type="number" id="nq" min="0" max="30" value="1" aria-label="Quantidade" style="width:84px;flex:none"><button type="button" class="btn g" id="nb" style="flex:none">Adicionar</button></div></div>
 <div class="row"><button type="button" class="btn g del" id="mdel" hidden>Excluir</button><button type="button" class="btn g" id="mc">Cancelar</button><button type="submit" class="btn">Salvar</button></div>
 </form></dialog>
 
@@ -677,9 +677,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <script>
 const KEY="manut-dispositivos-v4";
-const GRUPOS=["Tombador","Torre","Esquadro"];
-const ITENS=[[5,"Informações do Dispositivo"],[0,"Ações Programadas"],[3,"Componentes Mecânicos"],[6,"Lubrificação"],[7,"Registro de Zeramento"],[4,"Relatório"]];
-const NOMES=GRUPOS.flatMap(g=>[g+" 1",g+" 2"]);
+const GRUPOS=["Tombador","Torre","Esquadro","Prende Pe\u00e7a"];
+const ITENS=[[5,"Informações do Dispositivo"],[0,"Ações Programadas"],[3,"Componentes Mecânicos"],[6,"Lubrificação"],[7,"Registro de Alinhamento"],[4,"Relatório"]];
+const NOMES=GRUPOS.slice(0,3).flatMap(g=>[g+" 1",g+" 2"]);
 const LB={ok:"Em dia",atencao:"Atenção",atrasada:"Atrasada",manutencao:"Em manutenção",semdata:"Aguardando programação"};
 const hoje=new Date().toISOString().slice(0,10);
 const add=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
@@ -824,7 +824,7 @@ function mapaRender(){
  mtab.innerHTML="<thead><tr><th>Máquina</th>"+H.map(h=>`<th>${h}</th>`).join("")+"</tr></thead><tbody>"+(ms.length?ms.map(m=>`<tr><td><b>${esc(m.name)}</b><br><small>${esc(m.secao||"")}</small></td>${CL.map(([g,k])=>{const i=gdev(m,g)[k];if(i===undefined)return"<td>—</td>";const d=m.devices[i];return `<td class="c ${st(d)}"><b>${fmt(d.next)}</b><br>${LB[st(d)]}</td>`}).join("")}</tr>`).join(""):'<tr><td colspan="9">Nenhuma máquina.</td></tr>')+"</tbody>";
 
 }
-const TIT={dash:"Dashboard",acomp:"Indicadores",ganhos:"Ganhos em reais",painel:"M\u00e1quinas",conf:"Configura\u00e7\u00f5es",ajuda:"Ajuda",banco:"Banco de dados",mapa:"Mapa de manuten\u00e7\u00f5es",lub:"Cronograma de Lubrifica\u00e7\u00e3o",pln:"Cronograma de Zeramento"};
+const TIT={dash:"Dashboard",acomp:"Indicadores",ganhos:"Ganhos em reais",painel:"M\u00e1quinas",conf:"Configura\u00e7\u00f5es",ajuda:"Ajuda",banco:"Banco de dados",mapa:"Mapa de manuten\u00e7\u00f5es",lub:"Cronograma de Lubrifica\u00e7\u00e3o",pln:"Cronograma de Alinhamento"};
 const RESTRITO={conf:1,banco:1,ajuda:1};
 const go=v=>{let w=v===true?"mapa":(TIT[v]?v:"dash");
  if(RESTRITO[w]&&!canW){
@@ -1183,7 +1183,7 @@ function bancoRender(){
  if(bt==="maq"){
   const ms=[...S.machines].filter(m=>!bsec||m.secao===bsec).sort((a,b)=>String(a.name).localeCompare(String(b.name),"pt",{numeric:true}));
   h=`<div class="f" style="margin-bottom:10px"><label for="bf">Filtrar por seção</label><select id="bf"><option value="">Todas as seções</option>${["UFA","UFB","UFC","UFD","UFE","UFF"].map(s=>`<option${bsec===s?" selected":""}>${s}</option>`).join("")}</select></div>`+(ms.length?ms.map(m=>`<div class="li"><span><b>${esc(m.name)}</b> · Seção ${esc(m.secao||"—")}<br><small>${GRUPOS.map(g=>[g,gdev(m,g).length]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" · ")||"Sem dispositivos"}${(m.devices.reduce((a,d)=>a+((d.lub||[]).length),0)+(m.lub||[]).length)?" \u00b7 "+(m.devices.reduce((a,d)=>a+((d.lub||[]).length),0)+(m.lub||[]).length)+" ponto(s) de lubrifica\u00e7\u00e3o":""}</small></span><span><button class="btn g adm" data-em="${m.id}">Editar</button> <button class="btn g adm" data-dm="${m.id}">Excluir</button></span></div>`).join(""):'<div class="empty">Nenhuma máquina cadastrada.</div>')
-  +`<details class="fmw adm"${addOpen?" open":""}><summary>Adicionar máquina</summary><div class="fm"><input id="bn" placeholder="Nome ou código da máquina"><select id="bs">${SEC}</select><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${GRUPOS.map((g,k)=>`<label style="display:block;font-size:13px;color:var(--mu)">${g}<input type="number" min="0" max="30" value="2" id="b${k}"></label>`).join("")}</div><button class="btn" data-add="maq">Adicionar</button></div></details>`;
+  +`<details class="fmw adm"${addOpen?" open":""}><summary>Adicionar máquina</summary><div class="fm"><input id="bn" placeholder="Nome ou código da máquina"><select id="bs">${SEC}</select><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px">${GRUPOS.map((g,k)=>`<label style="display:block;font-size:13px;color:var(--mu)">${g}<input type="number" min="0" max="30" value="${k<3?2:0}" id="b${k}"></label>`).join("")}</div><button class="btn" data-add="maq">Adicionar</button></div></details>`;
  }else{
   const L=CAT.filter(c=>c.type===bt);
   h=(L.length?L.map(c=>String(c.id)===String(editCat)
@@ -1572,7 +1572,7 @@ function lembRender(){
  const L=S.machines.filter(m=>!secao||m.secao===secao).flatMap(m=>m.devices.map(d=>({m,d,q:dias(d)}))).filter(x=>x.q!==null&&x.q>=0&&x.q<=14&&x.d.status!=="manutencao").sort((a,b)=>a.q-b.q);
  el.innerHTML=L.length?`<div class="lb"><b>Lembrete: ${L.length} manutenção(ões) nos próximos 14 dias</b>${L.map(x=>`<div>${esc(x.m.name)} · ${esc(x.d.n)} — ${x.q===0?"hoje":x.q===1?"amanhã":"em "+x.q+" dias"} (${fmt(x.d.next)})</div>`).join("")}</div>`:"";
 }
-function gof(d,i){return d.g||GRUPOS[i>>1]}
+function gof(d,i){return d.g||["Tombador","Torre","Esquadro"][i>>1]||"Tombador"}
 let wDel=new Set(),wAdd=[];
 function abrirDisp(){wDel=new Set();wAdd=[];nt.value="Tombador";nq.value="1";dlistRender()}
 function dlistRender(){
@@ -1853,7 +1853,7 @@ async function entrar(){
 })();
 </script>
 <script>
-// ===== Registro de Zeramento (antes "Planicidade da mesa"): registro + PDF + cronograma =====
+// ===== Registro de Alinhamento (antes "Planicidade da mesa"): registro + PDF + cronograma =====
 // Fica salvo dentro de cada dispositivo, em d.plan = {tol, per, prox, med:[{id,data,val,inst,resp,obs}]}
 const PLPER=[["","Não informado"],["30","Mensal"],["60","Bimestral"],["90","Trimestral"],["180","Semestral"],["365","Anual"],["730","A cada 2 anos"]];
 const PLPERL={"30":"Mensal","60":"Bimestral","90":"Trimestral","180":"Semestral","365":"Anual","730":"A cada 2 anos"};
@@ -1871,32 +1871,30 @@ function plSync(){
  const t=document.getElementById("plt"),p=document.getElementById("plp"),x=document.getElementById("plx");
  if(t)plw.tol=t.value.trim();if(p)plw.per=p.value;if(x)plw.prox=x.value;
 }
-function plResHtml(){const ult=plUlt(plw),k=plRes(plw,ult);return (ult?`Última: <b>${fmt(ult.data)}</b> · ${mm(ult.val)} ${resTag(k)}`:"Ainda sem zeramento.")+" "+stTag(pst(plw))}
+function plResHtml(){const ult=plUlt(plw),k=plRes(plw,ult);return (ult?`Último: <b>${fmt(ult.data)}</b>${ult.resp?" · "+esc(ult.resp):""}`:"Ainda sem alinhamento.")+" "+stTag(pst(plw))}
 function plnRender(){
  const el=document.getElementById("plnd");if(!el)return;
  const campo=(id,rot,html)=>`<div class="fld"><label for="${id}">${rot}</label>${html}</div>`;
  const opts=(sel,l)=>l.map(([v,t])=>`<option value="${v}"${String(sel||"")===v?" selected":""}>${t}</option>`).join("");
  const hist=(plw.med||[]).slice().sort((a,b)=>String(b.data||"").localeCompare(String(a.data||"")));
- const lista=hist.length?hist.map(r=>{const rk=plRes(plw,r),c=rk==="fora"?["er","var(--erb)"]:rk==="ok"?["ok","var(--okb)"]:["mu","var(--bg)"];
-  return `<div class="lpc" style="--k:var(--${c[0]});--kb:${c[1]}"><span class="in"><b>${fmt(r.data)}</b><span class="ltag st">${mm(r.val)}</span>${r.inst?`<span class="ltag">${esc(r.inst)}</span>`:""}${r.resp?`<span class="ltag">${esc(r.resp)}</span>`:""}${r.obs?`<span class="ltag" title="${esc(r.obs)}">${esc(r.obs)}</span>`:""}${r.pdf&&r.pdf.url?`<button type="button" class="ltag pdfl" data-plpdf="${esc(String(r.id))}" title="${esc(r.pdf.nome||"PDF")}">PDF</button>`:""}</span>${canW?`<button type="button" class="x" data-plx="${esc(String(r.id))}" aria-label="Remover registro">×</button>`:""}</div>`}).join("")
-  :'<div class="lempty">Nenhum registro de zeramento neste dispositivo.</div>';
+ const lista=hist.length?hist.map(r=>{const c=["ac","#e4eef8"];
+  return `<div class="lpc" style="--k:var(--${c[0]});--kb:${c[1]}"><span class="in"><b>${fmt(r.data)}</b>${String(r.val||"").trim()?`<span class="ltag st">${mm(r.val)}</span>`:""}${r.inst?`<span class="ltag">${esc(r.inst)}</span>`:""}${r.resp?`<span class="ltag">${esc(r.resp)}</span>`:""}${r.obs?`<span class="ltag" title="${esc(r.obs)}">${esc(r.obs)}</span>`:""}${r.pdf&&r.pdf.url?`<button type="button" class="ltag pdfl" data-plpdf="${esc(String(r.id))}" title="${esc(r.pdf.nome||"PDF")}">PDF</button>`:""}</span>${canW?`<button type="button" class="x" data-plx="${esc(String(r.id))}" aria-label="Remover registro">×</button>`:""}</div>`}).join("")
+  :'<div class="lempty">Nenhum registro de alinhamento neste dispositivo.</div>';
  el.innerHTML=`<div class="plw lgx" style="display:block">
 <div class="plcfg">
-${campo("plt","Tolerância (mm)",'<input id="plt" inputmode="decimal" placeholder="Ex.: 0,05" value="'+esc(plw.tol||"")+'">')}
 ${campo("plp","Periodicidade",'<select id="plp">'+opts(plw.per,PLPER)+'</select>')}
-${campo("plx","Próximo zeramento",'<input type="date" id="plx" value="'+esc(plw.prox||"")+'">')}
+${campo("plx","Próximo alinhamento",'<input type="date" id="plx" value="'+esc(plw.prox||"")+'">')}
 </div>
 <div class="plres">${plResHtml()}</div>
 ${lista}
 ${!canW?"":!plOpen
- ?'<button type="button" class="btn g ladd" id="plshow">+ Registrar zeramento</button>'
- :`<div class="lform"><p class="ttl">Novo registro de zeramento</p><div class="lgx">
-${campo("pmd","Data do zeramento",'<input type="date" id="pmd" value="'+hoje+'">')}
-${campo("pmv","Desvio máximo medido (mm)",'<input id="pmv" inputmode="decimal" placeholder="Ex.: 0,03">')}
+ ?'<button type="button" class="btn g ladd" id="plshow">+ Registrar alinhamento</button>'
+ :`<div class="lform"><p class="ttl">Novo registro de alinhamento</p><div class="lgx">
+${campo("pmd","Data do alinhamento",'<input type="date" id="pmd" value="'+hoje+'">')}
 ${campo("pmi","Instrumento",'<input id="pmi" placeholder="Ex.: relógio comparador, nível eletrônico">')}
 ${campo("pmr","Responsável",'<input id="pmr" placeholder="Nome">')}
 ${campo("pmo","Observações",'<input id="pmo" placeholder="Opcional">').replace('class="fld"','class="fld wide"')}
-${campo("pmf","PDF do zeramento (opcional)",'<input type="file" id="pmf" accept="application/pdf,image/*">').replace('class="fld"','class="fld wide"')}
+${campo("pmf","PDF do alinhamento (opcional)",'<input type="file" id="pmf" accept="application/pdf,image/*">').replace('class="fld"','class="fld wide"')}
 </div><div class="acts"><button type="button" class="btn g" id="pmcan">Cancelar</button><button type="button" class="btn" id="pmadd">Adicionar registro</button></div></div>`}
 </div>`;
 }
@@ -1904,10 +1902,9 @@ let plEnviando=false;
 async function plAdd(){
  if(plEnviando)return;
  plSync();
- const d=pmd.value,v=String(pmv.value||"").trim(),arq=pmf&&pmf.files&&pmf.files[0];
- if(!d){msg("Informe a data do zeramento.",1);pmd.focus();return}
- if(!v||!isFinite(parseFloat(v.replace(",",".")))){msg("Informe o desvio medido em mm.",1);pmv.focus();return}
- const reg={id:String(Date.now()),data:d,val:v,inst:pmi.value.trim(),resp:pmr.value.trim(),obs:pmo.value.trim()};
+ const d=pmd.value,arq=pmf&&pmf.files&&pmf.files[0];
+ if(!d){msg("Informe a data do alinhamento.",1);pmd.focus();return}
+ const reg={id:String(Date.now()),data:d,inst:pmi.value.trim(),resp:pmr.value.trim(),obs:pmo.value.trim()};
  if(arq){
   if(!AS){msg("O envio de arquivo não está disponível neste acesso.",1);return}
   plEnviando=true;pmadd.disabled=true;pmadd.textContent="Enviando PDF...";
@@ -1918,8 +1915,7 @@ async function plAdd(){
  plw.med=plw.med||[];plw.med.push(reg);
  if(plw.per){const ult=plUlt(plw);plw.prox=addDias(ult.data,plw.per)}
  plOpen=false;plnRender();travarFicha();
- const k=plRes(plw,plUlt(plw));
- msg((k==="fora"?"Zeramento fora da tolerância. ":"Registro adicionado. ")+"Toque em Salvar para gravar.",k==="fora"?1:0);
+ msg("Registro adicionado. Toque em Salvar para gravar.");
 }
 itens.addEventListener("click",async e=>{
  const b=e.target.closest("[data-plpdf]");if(!b)return;
@@ -1928,7 +1924,7 @@ itens.addEventListener("click",async e=>{
  try{const u=await urlArquivo(r.pdf.url);if(w)w.location=u;else location.href=u}catch(err){if(w)w.close();msg("Não foi possível abrir o PDF.",1)}
 });
 itens.addEventListener("click",e=>{
- if(e.target.closest("#plshow")){plSync();plOpen=true;plnRender();const f=document.getElementById("pmv");if(f)f.focus();return}
+ if(e.target.closest("#plshow")){plSync();plOpen=true;plnRender();const f=document.getElementById("pmi");if(f)f.focus();return}
  if(e.target.closest("#pmcan")){plOpen=false;plnRender();return}
  if(e.target.closest("#pmadd")){plAdd();return}
  const x=e.target.closest("[data-plx]");
@@ -1955,9 +1951,9 @@ df.onsubmit=function(e){
  return r;
 };
 
-// ---- página Cronograma de Zeramento ----
+// ---- página Cronograma de Alinhamento ----
 let plSit="";
-const PLKPI=[["todos","Dispositivos","ac","#e4eef8"],["atrasada","Atrasadas","er","var(--erb)"],["atencao","Próximos 30 dias","wa","var(--wab)"],["fora","Fora da tolerância","er","var(--erb)"],["semdata","Sem programação","mu","var(--bg)"]];
+const PLKPI=[["todos","Dispositivos","ac","#e4eef8"],["atrasada","Atrasadas","er","var(--erb)"],["atencao","Próximos 30 dias","wa","var(--wab)"],["semdata","Sem programação","mu","var(--bg)"]];
 function plTodos(){
  const out=[];
  S.machines.forEach(m=>(m.devices||[]).forEach((d,i)=>{const p=d.plan||{},u=plUlt(p);
@@ -1967,16 +1963,16 @@ function plTodos(){
 function plnPage(){
  if(!document.getElementById("pltab"))return;
  const T=plTodos();
- const c=k=>k==="todos"?T.length:k==="fora"?T.filter(r=>r.res==="fora").length:T.filter(r=>r.k===k).length;
+ const c=k=>k==="todos"?T.length:T.filter(r=>r.k===k).length;
  plkpi.innerHTML=PLKPI.map(([k,t,cor,bg])=>`<button type="button" class="kc" data-pk="${k}" aria-pressed="${(k==="todos"?"":k)===plSit}" style="--k:var(--${cor});--kb:${bg}"><span class="t"><span>${t}</span><b>${c(k)}</b></span></button>`).join("");
  const q=(plq.value||"").trim().toLowerCase(),sc=pls.value;
  const ORDP={atrasada:0,atencao:1,ok:2,semdata:3};
- const L=T.filter(r=>(!sc||r.secao===sc)&&(!plSit||(plSit==="fora"?r.res==="fora":r.k===plSit))&&(!q||[r.maq,r.disp].some(v=>String(v||"").toLowerCase().includes(q))))
+ const L=T.filter(r=>(!sc||r.secao===sc)&&(!plSit||r.k===plSit)&&(!q||[r.maq,r.disp].some(v=>String(v||"").toLowerCase().includes(q))))
   .sort((a,b)=>ORDP[a.k]-ORDP[b.k]||String(a.p.prox||"9999").localeCompare(String(b.p.prox||"9999"))||String(a.maq).localeCompare(String(b.maq),"pt",{numeric:true}));
  plinfo.textContent=L.length+" dispositivo(s) listado(s) de "+T.length+"."+(canW?" Toque numa linha para registrar uma medição.":"");
- pltab.innerHTML='<thead><tr><th>Máquina</th><th>Dispositivo</th><th>Seção</th><th>Último zeramento</th><th>Desvio</th><th>Tolerância</th><th>Resultado</th><th>Periodicidade</th><th>Próximo</th><th>Situação</th></tr></thead><tbody>'
-  +(L.length?L.map(r=>`<tr data-pm="${esc(String(r.m.id))}" data-pi="${r.i}"><td>${esc(r.maq||"—")}</td><td>${esc(r.disp||"—")}</td><td>${esc(r.secao||"—")}</td><td>${r.ult?fmt(r.ult.data):"—"}</td><td>${r.ult?mm(r.ult.val):"—"}</td><td>${r.p.tol?mm(r.p.tol):"—"}</td><td>${resTag(r.res)||"—"}</td><td>${PLPERL[String(r.p.per)]||"—"}</td><td>${fmt(r.p.prox)}</td><td>${stTag(r.k)}</td></tr>`).join("")
-  :'<tr><td colspan="10" style="text-align:center;color:var(--mu)">Nenhum dispositivo encontrado.</td></tr>')+'</tbody>';
+ pltab.innerHTML='<thead><tr><th>Máquina</th><th>Dispositivo</th><th>Seção</th><th>Último alinhamento</th><th>Periodicidade</th><th>Próximo</th><th>Situação</th></tr></thead><tbody>'
+  +(L.length?L.map(r=>`<tr data-pm="${esc(String(r.m.id))}" data-pi="${r.i}"><td>${esc(r.maq||"—")}</td><td>${esc(r.disp||"—")}</td><td>${esc(r.secao||"—")}</td><td>${r.ult?fmt(r.ult.data):"—"}</td><td>${PLPERL[String(r.p.per)]||"—"}</td><td>${fmt(r.p.prox)}</td><td>${stTag(r.k)}</td></tr>`).join("")
+  :'<tr><td colspan="7" style="text-align:center;color:var(--mu)">Nenhum dispositivo encontrado.</td></tr>')+'</tbody>';
 }
 plkpi.onclick=e=>{const b=e.target.closest("[data-pk]");if(!b)return;const k=b.dataset.pk==="todos"?"":b.dataset.pk;plSit=plSit===k?"":k;plnPage()};
 plq.oninput=plnPage;pls.onchange=plnPage;
