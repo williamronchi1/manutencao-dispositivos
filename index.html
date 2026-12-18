@@ -252,6 +252,9 @@ label.mth.vz:hover{color:var(--ac);border-color:var(--ac)}
 .sola .btn{padding:7px 12px;font-size:13px}
 .sola .x2{margin-left:auto;color:var(--er)}
 @media(max-width:620px){.solg{grid-template-columns:1fr}}
+.f.prs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f.prs>div{min-width:0}
+.f.prs label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .didav{margin-top:6px;padding:7px 10px;border-radius:8px;background:var(--erb);color:var(--er);font-size:12.5px;line-height:1.4}
 input.dup{border-color:var(--er)!important;outline-color:var(--er)}
 .dupbox{margin:0 0 16px;padding:12px 14px;border:1px solid var(--er);border-left-width:5px;border-radius:10px;background:var(--sf);font-size:13.5px}
@@ -689,6 +692,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="f"><label for="dfd">F do Dispositivo</label><input id="dfd" placeholder="—"></div>
 <div class="f"><label for="dpat">Patrimônio da Máquina</label><input id="dpat" placeholder="—"></div>
 <div class="f"><label for="did">ID do Dispositivo</label><input id="did" placeholder="—"></div>
+<div class="f prs"><div><label for="dph">Pressão hidráulica (bar)</label><input id="dph" inputmode="decimal" placeholder="—" maxlength="20"></div><div><label for="dpp">Pressão pneumática (bar)</label><input id="dpp" inputmode="decimal" placeholder="—" maxlength="20"></div></div>
 <div class="f obsf"><label for="dobs">Observação</label><input id="dobs" placeholder="Aparece no cartão do dispositivo" maxlength="160"></div>
 <div class="f"><label for="dl">Última Manutenção</label><input type="date" id="dl"></div>
 <div class="f"><label for="dx">Próxima Manutenção</label><input type="date" id="dx"></div>
@@ -793,7 +797,7 @@ function travarFicha(){
 function abrirFicha(m,i){
  if(!m||!m.devices[i])return;
  editD={m:m,i:i};const v=m.devices[i];
- dt.textContent=m.name;dtp.value=gof(v,i);dpal.value=v.pallet||"";dfd.value=v.fd||"";dpat.value=v.pat||"";did.value=v.did||"";dobs.value=v.obs||"";ds.value=v.status;dl.value=v.last||"";dx.value=v.next||"";
+ dt.textContent=m.name;dtp.value=gof(v,i);dpal.value=v.pallet||"";dfd.value=v.fd||"";dpat.value=v.pat||"";did.value=v.did||"";dph.value=v.ph||"";dpp.value=v.pp||"";dobs.value=v.obs||"";ds.value=v.status;dl.value=v.last||"";dx.value=v.next||"";
  itens.innerHTML=ITENS.map(([k,t])=>`<details><summary>${t}</summary>${k===4?'<div id="rel"></div>':""}${k===0?'<div id="pend"></div>':k===3?'<div id="mec"></div>':k===6?'<div id="lubd"></div>':k===7?'<div id="plnd"></div>':`${k===5?'<div id="anx"></div>':""}<textarea data-k="${k}">${esc((v.itens||{})[k]||"")}</textarea>`}</details>`).join("");
  pw=JSON.parse(JSON.stringify(v.pend||[]));
  const mig=k=>((v.itens||{})[k]||"").split("\n").map(x=>x.trim()).filter(Boolean).map(x=>({n:x,f:""}));
@@ -812,7 +816,7 @@ grid.onclick=e=>{
 };
 dc.onclick=()=>dd.close();mc.onclick=()=>md.close();
 df.onsubmit=()=>{const v=editD.m.devices[editD.i];
- v.g=dtp.value;v.pallet=String(dpal.value||"").trim();v.fd=dfd.value.trim();v.pat=dpat.value.trim();v.did=did.value.trim();v.obs=dobs.value.trim();renomear(editD.m);
+ v.g=dtp.value;v.pallet=String(dpal.value||"").trim();v.fd=dfd.value.trim();v.pat=dpat.value.trim();v.did=did.value.trim();v.ph=dph.value.trim();v.pp=dpp.value.trim();v.obs=dobs.value.trim();renomear(editD.m);
 if(ds.value!==v.status)v.auto=false;v.status=ds.value;v.last=dl.value;v.next=dx.value;v.itens={};itens.querySelectorAll("textarea").forEach(t=>v.itens[t.dataset.k]=t.value);v.comps=JSON.parse(JSON.stringify(cw));v.mecs=JSON.parse(JSON.stringify(mw));v.lub=JSON.parse(JSON.stringify(lwd));save(editD.m);render();if(!lub.hidden)lubRender();if(!banco.hidden)bancoRender()};
 add_=null;
 (document.getElementById("add")||{}).onclick=()=>{editM=null;mt.textContent="Nova máquina";mn.value="";ms.value=sec.value||"UFC";mdel.hidden=true;md.showModal()};
@@ -2166,7 +2170,7 @@ function vuCheck(){
  if(!DB||!canW||S.machines===vuArr0)return; // só depois que os dados do banco chegaram e com login
  const mud=new Set();let n=0;
  S.machines.forEach(m=>(m.devices||[]).forEach(d=>{
-  if(dd.open&&editD&&editD.m===m&&editD.m.devices[editD.i]===d)return;
+  if(dd.open&&editD&&editD.m&&String(editD.m.id)===String(m.id)&&(m.devices||[])[editD.i]===d)return;
   (d.mecs||[]).forEach(c=>{
    const o=vuInfo(c,m);if(o.k!=="atrasada")return;
    const key=String(c.cid||c.n)+"|"+(c.inst||"")+"|"+(c.instH||"");
@@ -2208,7 +2212,7 @@ const idVazio=v=>{const n=idNorm(v);return !n||n==="—"||n==="-"};
 function idDonos(id,ignorar){ // outros dispositivos com o mesmo ID
  const n=idNorm(id);if(idVazio(id))return [];
  const out=[];
- S.machines.forEach(m=>(m.devices||[]).forEach((d,i)=>{if(ignorar&&ignorar.m===m&&ignorar.i===i)return;if(idNorm(d.did)===n)out.push(m.name+" · "+d.n)}));
+ S.machines.forEach(m=>(m.devices||[]).forEach((d,i)=>{if(ignorar&&ignorar.m&&String(ignorar.m.id)===String(m.id)&&ignorar.i===i)return;if(idNorm(d.did)===n)out.push(m.name+" · "+d.n)}));
  return out;
 }
 function idDuplicados(){
